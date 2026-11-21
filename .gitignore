@@ -1,0 +1,13 @@
+# KiCad geçici / kullanıcıya özel dosyalar
+*-backups/
+*.kicad_prl
+fp-info-cache
+*.lck
+~*.lck
+_autosave-*
+*.bak
+\#auto_saved_files\#
+
+# İşletim sistemi
+.DS_Store
+Thumbs.db
