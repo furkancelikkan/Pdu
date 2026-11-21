@@ -2,9 +2,244 @@
 	(version 20260306)
 	(generator "eeschema")
 	(generator_version "10.0")
-	(uuid cd45e020-8c76-4c96-8a16-ab33dfda93f7)
+	(uuid "cd45e020-8c76-4c96-8a16-ab33dfda93f7")
 	(paper "A4")
+	(title_block
+		(date "2026-11-21")
+		(rev "REV A")
+		(company "Furkan Çelikkan")
+	)
 	(lib_symbols)
+	(sheet
+		(at 66.04 22.86)
+		(size 25.4 11.43)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "07ee0abd-1487-4e7a-9429-e7b165cc9a21")
+		(property "Sheetname" "Filtre"
+			(at 66.04 22.1484 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "02_filtre.kicad_sch"
+			(at 66.04 34.8746 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "pduv1"
+				(path "/cd45e020-8c76-4c96-8a16-ab33dfda93f7"
+					(page "3")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 99.06 22.86)
+		(size 26.67 11.43)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "4c7a99a3-9e30-4beb-b148-924fd3899cde")
+		(property "Sheetname" "Buck"
+			(at 99.06 22.1484 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "03_buck.kicad_sch"
+			(at 99.06 34.8746 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "pduv1"
+				(path "/cd45e020-8c76-4c96-8a16-ab33dfda93f7"
+					(page "4")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 170.18 22.86)
+		(size 24.13 11.43)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "80945453-a2dd-459e-9b03-ef7385f9cada")
+		(property "Sheetname" "Telemetri"
+			(at 170.18 22.1484 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "05_telemetri.kicad_sch"
+			(at 170.18 34.8746 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "pduv1"
+				(path "/cd45e020-8c76-4c96-8a16-ab33dfda93f7"
+					(page "6")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 134.62 22.86)
+		(size 29.21 11.43)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "b527a86f-0ef4-4f2f-825b-f4d331c07e1e")
+		(property "Sheetname" "CH1"
+			(at 134.62 22.1484 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "04_ch1.kicad_sch"
+			(at 134.62 34.8746 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "pduv1"
+				(path "/cd45e020-8c76-4c96-8a16-ab33dfda93f7"
+					(page "5")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 33.02 22.86)
+		(size 24.13 11.43)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "ff6fc7ea-b76e-4b6e-b07c-ac5a8efafc78")
+		(property "Sheetname" "Giris"
+			(at 33.02 22.1484 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "01_giris.kicad_sch"
+			(at 33.02 34.8746 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "pduv1"
+				(path "/cd45e020-8c76-4c96-8a16-ab33dfda93f7"
+					(page "2")
+				)
+			)
+		)
+	)
 	(sheet_instances
 		(path "/"
 			(page "1")
