@@ -653,7 +653,15 @@
     "meta": {
       "version": 1
     },
-    "page_layout_descr_file": "",
+    "ngspice": {
+      "fix_include_paths": true,
+      "meta": {
+        "version": 0
+      },
+      "model_mode": 4,
+      "workbook_filename": ""
+    },
+    "page_layout_descr_file": "PDU v1",
     "plot_directory": "",
     "reuse_designators": true,
     "subpart_first_id": 65,
@@ -665,7 +673,7 @@
         "uuid": "cd45e020-8c76-4c96-8a16-ab33dfda93f7"
       }
     ],
-    "used_designators": "",
+    "used_designators": "#PWR1-3,D1,J1,U1",
     "variants": []
   },
   "sheets": [
