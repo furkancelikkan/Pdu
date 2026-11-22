@@ -1790,14 +1790,14 @@
 		(dnp no)
 		(uuid "01ba5e2b-3710-4a20-8920-09ce5a4d3fe8")
 		(property "Reference" "#PWR09"
-			(at 113.03 152.654 0)
+			(at 114.3 149.86 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-			)
+			 (hide yes))
 		)
 		(property "Value" "GND"
 			(at 118.11 157.734 0)
@@ -2162,14 +2162,14 @@
 		(dnp no)
 		(uuid "379b880c-a078-49e9-b84f-483a48123894")
 		(property "Reference" "#PWR07"
-			(at 182.118 127 0)
+			(at 180.34 132.08 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-			)
+			 (hide yes))
 		)
 		(property "Value" "GND"
 			(at 186.69 131.318 0)
@@ -2478,14 +2478,14 @@
 		(dnp no)
 		(uuid "475aa615-b3b7-43e8-8d8e-66de87a342f3")
 		(property "Reference" "#FLG01"
-			(at 71.628 87.376 0)
+			(at 69.85 86.36 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-			)
+			 (hide yes))
 		)
 		(property "Value" "PWR_FLAG"
 			(at 67.31 96.774 0)
@@ -2714,14 +2714,14 @@
 		(dnp no)
 		(uuid "6008d26b-4ea9-46c0-8f79-f38fd2b03584")
 		(property "Reference" "#PWR06"
-			(at 168.91 126.492 0)
+			(at 170.18 132.08 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-			)
+			 (hide yes))
 		)
 		(property "Value" "GND"
 			(at 173.99 131.064 0)
@@ -3022,7 +3022,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 106.68 100.33 0)
+		(at 106.68 100.33 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3032,17 +3032,17 @@
 		(dnp no)
 		(uuid "772e165d-b2b3-49ee-8edd-9f7c2dbf3f03")
 		(property "Reference" "#PWR011"
-			(at 106.68 97.79 0)
+			(at 106.68 96.52 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-			)
+			 (hide yes))
 		)
 		(property "Value" "GND"
-			(at 106.68 104.14 0)
+			(at 99.06 100.33 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3108,14 +3108,14 @@
 		(dnp no)
 		(uuid "87d34835-47dc-4462-b1a4-83164c03974a")
 		(property "Reference" "#FLG02"
-			(at 68.834 106.426 0)
+			(at 73.66 101.6 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-			)
+			 (hide yes))
 		)
 		(property "Value" "PWR_FLAG"
 			(at 79.502 106.68 0)
@@ -3343,14 +3343,14 @@
 		(dnp no)
 		(uuid "9b259ba4-20d5-43ab-a5d2-c70dedfdd1c0")
 		(property "Reference" "#PWR08"
-			(at 96.52 142.24 0)
+			(at 101.6 149.86 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-			)
+			 (hide yes))
 		)
 		(property "Value" "GND"
 			(at 101.6 147.574 0)
@@ -3419,14 +3419,14 @@
 		(dnp no)
 		(uuid "a66e2535-f1f9-4b8c-8090-2225cb239b06")
 		(property "Reference" "#PWR012"
-			(at 162.56 87.63 0)
+			(at 162.56 96.52 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-			)
+			 (hide yes))
 		)
 		(property "Value" "GND"
 			(at 162.56 94.488 0)
@@ -3495,14 +3495,14 @@
 		(dnp no)
 		(uuid "a9de2ee1-1a0c-4bd7-b84e-5079bba94539")
 		(property "Reference" "#PWR04"
-			(at 83.312 129.286 0)
+			(at 88.9 135.89 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-			)
+			 (hide yes))
 		)
 		(property "Value" "GND"
 			(at 89.154 134.112 0)
@@ -3571,14 +3571,14 @@
 		(dnp no)
 		(uuid "b4eedb27-4ff1-461f-81ec-3187f2173dd2")
 		(property "Reference" "#PWR05"
-			(at 154.432 124.968 0)
+			(at 160.02 132.08 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-			)
+			 (hide yes))
 		)
 		(property "Value" "GND"
 			(at 160.02 130.048 0)
@@ -3647,14 +3647,14 @@
 		(dnp no)
 		(uuid "d392d30a-5c0b-4f89-a482-ae1fe14c787a")
 		(property "Reference" "#PWR010"
-			(at 130.81 142.748 0)
+			(at 127 149.86 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-			)
+			 (hide yes))
 		)
 		(property "Value" "GND"
 			(at 137.922 147.574 0)
@@ -3789,5 +3789,23 @@
 				)
 			)
 		)
+	)
+	(junction
+		(at 114.3 85.09)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "2505c0ec-b71f-4c87-9414-7062b51502ec")
+	)
+	(junction
+		(at 139.7 85.09)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "ea4a740b-3506-49ff-89da-5143d2c44d6c")
+	)
+	(junction
+		(at 127.0 118.11)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "58c24dfb-3305-48da-bbb1-469bae905e09")
 	)
 )
