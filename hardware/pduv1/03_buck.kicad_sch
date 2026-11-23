@@ -1654,7 +1654,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_SMD:C_1210_3225Metric"
 			(at 183.845 105.41 0)
 			(hide yes)
 			(show_name no)
@@ -1811,7 +1811,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
 			(at 89.662 115.57 90)
 			(hide yes)
 			(show_name no)
@@ -1969,7 +1969,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 74.625 111.76 0)
 			(hide yes)
 			(show_name no)
@@ -2050,7 +2050,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
 			(at 102.565 88.9 0)
 			(hide yes)
 			(show_name no)
@@ -2129,7 +2129,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
 			(at 107.442 115.57 90)
 			(hide yes)
 			(show_name no)
@@ -2287,7 +2287,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 92.405 123.19 0)
 			(hide yes)
 			(show_name no)
@@ -2443,7 +2443,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
 			(at 219.202 124.46 90)
 			(hide yes)
 			(show_name no)
@@ -2754,7 +2754,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Diode_SMD:D_SMC"
 			(at 157.48 105.41 0)
 			(hide yes)
 			(show_name no)
@@ -2912,7 +2912,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_SMD:C_1210_3225Metric"
 			(at 196.545 105.41 0)
 			(hide yes)
 			(show_name no)
@@ -2993,7 +2993,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 148.285 88.9 0)
 			(hide yes)
 			(show_name no)
@@ -3149,7 +3149,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
 			(at 219.202 109.22 90)
 			(hide yes)
 			(show_name no)
@@ -3230,7 +3230,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_SMD:C_1210_3225Metric"
 			(at 209.245 105.41 0)
 			(hide yes)
 			(show_name no)
@@ -3376,7 +3376,7 @@
 				)
 			)
 		)
-		(property "Value" "15uH Isat>=4.5A"
+		(property "Value" "18uH SRP1245A-180M"
 			(at 168.91 99.06 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3386,7 +3386,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Inductor_SMD:L_Bourns_SRP1245A"
 			(at 168.91 101.6 0)
 			(hide yes)
 			(show_name no)

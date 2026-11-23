@@ -1021,7 +1021,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_SMD:R_1206_3216Metric"
 			(at 155.702 99.06 90)
 			(hide yes)
 			(show_name no)
@@ -1102,7 +1102,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_SMD:C_1210_3225Metric"
 			(at 140.665 95.25 0)
 			(hide yes)
 			(show_name no)
@@ -1260,7 +1260,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_SMD:CP_Elec_10x10"
 			(at 158.445 110.49 0)
 			(hide yes)
 			(show_name no)
@@ -1406,7 +1406,7 @@
 				)
 			)
 		)
-		(property "Value" "4.7uH 2A"
+		(property "Value" "4.7uH SRP7028A-4R7M"
 			(at 101.6 86.36 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1416,7 +1416,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Inductor_SMD:L_Bourns_SRP7028A_7.3x6.6mm"
 			(at 101.6 88.9 0)
 			(hide yes)
 			(show_name no)
@@ -1497,7 +1497,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_SMD:C_1210_3225Metric"
 			(at 122.885 95.25 0)
 			(hide yes)
 			(show_name no)
