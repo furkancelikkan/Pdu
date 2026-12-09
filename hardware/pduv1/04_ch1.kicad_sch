@@ -1657,15 +1657,33 @@
 				)
 			)
 		)
-    (property "LCSC" "C2866319" (at 127.0 101.6 0)
-      (effects (font (size 1.27 1.27)) (hide yes))
-    )
-    (property "MPN" "TPS26631PWPR" (at 127.0 101.6 0)
-      (effects (font (size 1.27 1.27)) (hide yes))
-    )
-    (property "Manufacturer" "Texas Instruments" (at 127.0 101.6 0)
-      (effects (font (size 1.27 1.27)) (hide yes))
-    )
+		(property "LCSC" "C2866319"
+			(at 127.0 101.6 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "TPS26631PWPR"
+			(at 127.0 101.6 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "Texas Instruments"
+			(at 127.0 101.6 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "210c3f92-6569-4b95-9bde-05d26d37089c")
 		)
@@ -1804,15 +1822,33 @@
 				)
 			)
 		)
-    (property "LCSC" "C28233" (at 101.6 96.52 0)
-      (effects (font (size 1.27 1.27)) (hide yes))
-    )
-    (property "MPN" "CL21B104KCFNNNE" (at 101.6 96.52 0)
-      (effects (font (size 1.27 1.27)) (hide yes))
-    )
-    (property "Manufacturer" "Samsung" (at 101.6 96.52 0)
-      (effects (font (size 1.27 1.27)) (hide yes))
-    )
+		(property "LCSC" "C28233"
+			(at 101.6 96.52 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "CL21B104KCFNNNE"
+			(at 101.6 96.52 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "Samsung"
+			(at 101.6 96.52 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "aa9aaa80-d181-4f43-9b46-ca5dbe96df2d")
 		)
@@ -1901,84 +1937,6 @@
 			(project "pduv1"
 				(path "/cd45e020-8c76-4c96-8a16-ab33dfda93f7/b527a86f-0ef4-4f2f-825b-f4d331c07e1e"
 					(reference "#PWR018")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 109.22 104.14 270)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "e6a8c278-2e8f-4c63-ad3f-028b7e74b5bf")
-		(property "Reference" "#PWR019"
-			(at 115.57 104.14 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 105.41 104.14 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Footprint" ""
-			(at 109.22 104.14 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 109.22 104.14 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 109.22 104.14 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "3506abe8-19d9-4734-b411-cf296361813a")
-		)
-		(instances
-			(project "pduv1"
-				(path "/cd45e020-8c76-4c96-8a16-ab33dfda93f7/b527a86f-0ef4-4f2f-825b-f4d331c07e1e"
-					(reference "#PWR019")
 					(unit 1)
 				)
 			)
@@ -2284,15 +2242,33 @@
 				)
 			)
 		)
-    (property "LCSC" "C28233" (at 157.48 96.52 0)
-      (effects (font (size 1.27 1.27)) (hide yes))
-    )
-    (property "MPN" "CL21B104KCFNNNE" (at 157.48 96.52 0)
-      (effects (font (size 1.27 1.27)) (hide yes))
-    )
-    (property "Manufacturer" "Samsung" (at 157.48 96.52 0)
-      (effects (font (size 1.27 1.27)) (hide yes))
-    )
+		(property "LCSC" "C28233"
+			(at 157.48 96.52 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "CL21B104KCFNNNE"
+			(at 157.48 96.52 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "Samsung"
+			(at 157.48 96.52 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "e75168db-3c1a-438e-9b49-15113f310bef")
 		)
@@ -2450,15 +2426,33 @@
 				)
 			)
 		)
-    (property "LCSC" "C2482" (at 175.26 96.52 0)
-      (effects (font (size 1.27 1.27)) (hide yes))
-    )
-    (property "MPN" "SS110" (at 175.26 96.52 0)
-      (effects (font (size 1.27 1.27)) (hide yes))
-    )
-    (property "Manufacturer" "MDD" (at 175.26 96.52 0)
-      (effects (font (size 1.27 1.27)) (hide yes))
-    )
+		(property "LCSC" "C2482"
+			(at 175.26 96.52 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "SS110"
+			(at 175.26 96.52 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "MDD"
+			(at 175.26 96.52 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "8f70b0ac-bb7d-4699-a74d-aacf55a84568")
 		)
@@ -2618,15 +2612,33 @@
 				)
 			)
 		)
-    (property "LCSC" "C107093" (at 152.4 129.54 0)
-      (effects (font (size 1.27 1.27)) (hide yes))
-    )
-    (property "MPN" "CC0603KRX7R9BB473" (at 152.4 129.54 0)
-      (effects (font (size 1.27 1.27)) (hide yes))
-    )
-    (property "Manufacturer" "YAGEO" (at 152.4 129.54 0)
-      (effects (font (size 1.27 1.27)) (hide yes))
-    )
+		(property "LCSC" "C107093"
+			(at 152.4 129.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "CC0603KRX7R9BB473"
+			(at 152.4 129.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "YAGEO"
+			(at 152.4 129.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "d8cf3029-ee90-426c-a964-4dbbd541fb8e")
 		)
@@ -2706,15 +2718,33 @@
 				)
 			)
 		)
-    (property "LCSC" "C25977" (at 170.18 129.54 0)
-      (effects (font (size 1.27 1.27)) (hide yes))
-    )
-    (property "MPN" "0603WAF6041T5E" (at 170.18 129.54 0)
-      (effects (font (size 1.27 1.27)) (hide yes))
-    )
-    (property "Manufacturer" "UNI-ROYAL" (at 170.18 129.54 0)
-      (effects (font (size 1.27 1.27)) (hide yes))
-    )
+		(property "LCSC" "C25977"
+			(at 170.18 129.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "0603WAF6041T5E"
+			(at 170.18 129.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 170.18 129.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "3c1eb3e3-0bf9-4761-a64c-316486b74d04")
 		)
@@ -2794,15 +2824,33 @@
 				)
 			)
 		)
-    (property "LCSC" "C23000" (at 187.96 129.54 0)
-      (effects (font (size 1.27 1.27)) (hide yes))
-    )
-    (property "MPN" "0603WAF3012T5E" (at 187.96 129.54 0)
-      (effects (font (size 1.27 1.27)) (hide yes))
-    )
-    (property "Manufacturer" "UNI-ROYAL" (at 187.96 129.54 0)
-      (effects (font (size 1.27 1.27)) (hide yes))
-    )
+		(property "LCSC" "C23000"
+			(at 187.96 129.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "0603WAF3012T5E"
+			(at 187.96 129.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 187.96 129.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "57bfaa6e-eef6-4a68-8800-1ae1b05fb691")
 		)
@@ -3116,12 +3164,24 @@
 				)
 			)
 		)
-    (property "MPN" "1715721" (at 215.9 91.44 0)
-      (effects (font (size 1.27 1.27)) (hide yes))
-    )
-    (property "Manufacturer" "Phoenix Contact" (at 215.9 91.44 0)
-      (effects (font (size 1.27 1.27)) (hide yes))
-    )
+		(property "MPN" "1715721"
+			(at 215.9 91.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "Phoenix Contact"
+			(at 215.9 91.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "5f918216-3840-41c1-b6e7-2d4c20bcca0f")
 		)
@@ -3225,16 +3285,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "8cdb0cf7-a507-4093-b70a-6ca07b065ff5")
-	)
-	(wire
-		(pts
-			(xy 114.3 104.14) (xy 109.22 104.14)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "4c370353-6fb7-4df0-8477-f9a39b2c0dd6")
 	)
 	(wire
 		(pts
@@ -3658,15 +3708,33 @@
 				)
 			)
 		)
-    (property "LCSC" "C17475" (at 205.74 121.92 0)
-      (effects (font (size 1.27 1.27)) (hide yes))
-    )
-    (property "MPN" "0805W8F1502T5E" (at 205.74 121.92 0)
-      (effects (font (size 1.27 1.27)) (hide yes))
-    )
-    (property "Manufacturer" "UNI-ROYAL" (at 205.74 121.92 0)
-      (effects (font (size 1.27 1.27)) (hide yes))
-    )
+		(property "LCSC" "C17475"
+			(at 205.74 121.92 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "0805W8F1502T5E"
+			(at 205.74 121.92 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 205.74 121.92 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "cf22d7f4-bc4a-4454-9ba2-342fa6558e0e")
 		)
@@ -3746,15 +3814,33 @@
 				)
 			)
 		)
-    (property "LCSC" "C2286" (at 205.74 135.89 0)
-      (effects (font (size 1.27 1.27)) (hide yes))
-    )
-    (property "MPN" "KT-0603R" (at 205.74 135.89 0)
-      (effects (font (size 1.27 1.27)) (hide yes))
-    )
-    (property "Manufacturer" "Hubei KENTO" (at 205.74 135.89 0)
-      (effects (font (size 1.27 1.27)) (hide yes))
-    )
+		(property "LCSC" "C2286"
+			(at 205.74 135.89 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "KT-0603R"
+			(at 205.74 135.89 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "Hubei KENTO"
+			(at 205.74 135.89 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "3cfdfa89-c690-4b1d-af21-ccf71f0afe8b")
 		)
@@ -3834,12 +3920,24 @@
 				)
 			)
 		)
-    (property "MPN" "5000" (at 226.06 121.92 0)
-      (effects (font (size 1.27 1.27)) (hide yes))
-    )
-    (property "Manufacturer" "Keystone" (at 226.06 121.92 0)
-      (effects (font (size 1.27 1.27)) (hide yes))
-    )
+		(property "MPN" "5000"
+			(at 226.06 121.92 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "Keystone"
+			(at 226.06 121.92 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "4d5fecc9-cde2-4f3e-acd9-6b75f7430964")
 		)
@@ -3978,5 +4076,297 @@
 			(justify left)
 		)
 		(uuid "0d2442d6-510c-4e06-80aa-9c6e741c1627")
+	)
+	(label "UV_CH1"
+		(at 114.3 104.14 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "cf8052df-621a-4d56-aad5-186bf380ca33")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 243.84 110.49 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "6d5718df-9d8b-4e36-8087-79eb242312f5")
+		(property "Reference" "R22"
+			(at 246.38 109.22 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "510k"
+			(at 246.38 111.76 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 242.062 110.49 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 243.84 110.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 243.84 110.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+    (property "LCSC" "C23192" (at 243.84 110.49 0)
+      (effects (font (size 1.27 1.27)) (hide yes))
+    )
+    (property "MPN" "0603WAF5103T5E" (at 243.84 110.49 0)
+      (effects (font (size 1.27 1.27)) (hide yes))
+    )
+    (property "Manufacturer" "UNI-ROYAL" (at 243.84 110.49 0)
+      (effects (font (size 1.27 1.27)) (hide yes))
+    )
+		(pin "1"
+			(uuid "1e7b98b7-6882-4f19-b9dd-61eef10acbf6")
+		)
+		(pin "2"
+			(uuid "07d0bfdf-79d0-4230-bad7-98c02d0f71b0")
+		)
+		(instances
+			(project "pduv1"
+				(path "/cd45e020-8c76-4c96-8a16-ab33dfda93f7/b527a86f-0ef4-4f2f-825b-f4d331c07e1e"
+					(reference "R22")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 243.84 125.73 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "4fe8bcd9-0428-448e-bbed-2efd9a859d1b")
+		(property "Reference" "R23"
+			(at 246.38 124.46 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "62k"
+			(at 246.38 127 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 242.062 125.73 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 243.84 125.73 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 243.84 125.73 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+    (property "LCSC" "C23221" (at 243.84 125.73 0)
+      (effects (font (size 1.27 1.27)) (hide yes))
+    )
+    (property "MPN" "0603WAF6202T5E" (at 243.84 125.73 0)
+      (effects (font (size 1.27 1.27)) (hide yes))
+    )
+    (property "Manufacturer" "UNI-ROYAL" (at 243.84 125.73 0)
+      (effects (font (size 1.27 1.27)) (hide yes))
+    )
+		(pin "1"
+			(uuid "fb21d589-5bea-40fc-851b-b7c21ce8221e")
+		)
+		(pin "2"
+			(uuid "cdd95a1c-3973-4854-bc71-65b5adfe3a39")
+		)
+		(instances
+			(project "pduv1"
+				(path "/cd45e020-8c76-4c96-8a16-ab33dfda93f7/b527a86f-0ef4-4f2f-825b-f4d331c07e1e"
+					(reference "R23")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 243.84 129.54 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "fb693b1e-5479-4407-9904-4607b044a486")
+		(property "Reference" "#PWR109"
+			(at 243.84 135.89 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			 (hide yes))
+		)
+		(property "Value" "GND"
+			(at 243.84 132.08 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 243.84 129.54 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 243.84 129.54 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 243.84 129.54 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "81e7fab6-31e0-4a21-9f77-6ac7d585e373")
+		)
+		(instances
+			(project "pduv1"
+				(path "/cd45e020-8c76-4c96-8a16-ab33dfda93f7/b527a86f-0ef4-4f2f-825b-f4d331c07e1e"
+					(reference "#PWR109")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "UV_CH1"
+		(at 243.84 114.3 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "cc7e02b1-7c29-450d-b291-b50c9e0eb365")
+	)
+	(wire
+		(pts
+			(xy 243.84 121.92) (xy 243.84 114.3)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8e53c910-f2bc-429a-84b9-17d07479dd8f")
+	)
+	(global_label "+28V_PROT"
+		(at 243.84 106.67999999999999 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "235a7b85-9d78-4df6-88d9-36db1825385b")
 	)
 )
