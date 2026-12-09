@@ -56,6 +56,21 @@ const char *pdu_state_name(pdu_state_t s)
     }
 }
 
+const char *pdu_bus_name(pdu_bus_t b)
+{
+    switch (b) {
+    case PDU_BUS_NORMAL: return "NORMAL";
+    case PDU_BUS_LOW: return "LOW";
+    case PDU_BUS_HIGH: return "HIGH";
+    default: return "?";
+    }
+}
+
+float pdu_adc_to_vbus(const pdu_t *p, uint16_t code)
+{
+    return ((float)code * p->adc_vref / PDU_ADC_FULL_SCALE) * p->bus.div;
+}
+
 float pdu_adc_to_amps(const pdu_t *p, pdu_ch_t ch, uint16_t code)
 {
     const float v = ((float)code * p->adc_vref) / PDU_ADC_FULL_SCALE;
@@ -81,6 +96,50 @@ static void enter(pdu_chan_t *c, pdu_state_t s, uint32_t now_ms)
     c->t_state_ms = now_ms;
 }
 
+/** Histerezisli siniflandirma; NORMAL'den cikislar sayilir. */
+static void bus_classify(pdu_bus_mon_t *b)
+{
+    const pdu_bus_t prev = b->st;
+    pdu_bus_t st = prev;
+    if (b->v < b->lo_v) {
+        st = PDU_BUS_LOW;
+    } else if (b->v > b->hi_v) {
+        st = PDU_BUS_HIGH;
+    } else if ((prev == PDU_BUS_LOW && b->v >= b->lo_v + PDU_BUS_HYST_V) ||
+               (prev == PDU_BUS_HIGH && b->v <= b->hi_v - PDU_BUS_HYST_V)) {
+        st = PDU_BUS_NORMAL;
+    }
+    if (st != prev) {
+        if (st == PDU_BUS_LOW) {
+            b->n_low++;
+        } else if (st == PDU_BUS_HIGH) {
+            b->n_high++;
+        }
+        b->st = st;
+    }
+}
+
+static void bus_reset_minmax(pdu_bus_mon_t *b)
+{
+    b->v_min = b->v;
+    b->v_max = b->v;
+}
+
+static void bus_step(pdu_t *p, float dt_s)
+{
+    pdu_bus_mon_t *b = &p->bus;
+    const float v_raw = pdu_adc_to_vbus(p, p->io->read_vbus());
+    const float dt_ms = dt_s * 1000.0f;
+    b->v += (dt_ms / (PDU_I_FILTER_TAU_MS + dt_ms)) * (v_raw - b->v);
+    if (b->v < b->v_min) {
+        b->v_min = b->v;
+    }
+    if (b->v > b->v_max) {
+        b->v_max = b->v;
+    }
+    bus_classify(b);
+}
+
 void pdu_init(pdu_t *p, const pdu_io_t *io, const pdu_ch_cfg_t cfg[PDU_CH_COUNT], uint32_t now_ms)
 {
     memset(p, 0, sizeof(*p));
@@ -89,6 +148,13 @@ void pdu_init(pdu_t *p, const pdu_io_t *io, const pdu_ch_cfg_t cfg[PDU_CH_COUNT]
     p->tlm_period_ms = 100u;
     p->tlm_last_ms = now_ms;
     p->adc_vref = PDU_ADC_VREF_DEFAULT;
+    p->bus.div = PDU_VBUS_DIV_DEFAULT;
+    p->bus.lo_v = PDU_BUS_LO_V;
+    p->bus.hi_v = PDU_BUS_HI_V;
+    p->bus.v = pdu_adc_to_vbus(p, io->read_vbus());
+    p->bus.st = (p->bus.v < p->bus.lo_v) ? PDU_BUS_LOW
+              : (p->bus.v > p->bus.hi_v) ? PDU_BUS_HIGH : PDU_BUS_NORMAL; /* acilis sayilmaz */
+    bus_reset_minmax(&p->bus);
     for (int i = 0; i < PDU_CH_COUNT; i++) {
         p->ch[i].cfg = cfg[i];
         enter(&p->ch[i], cfg[i].boot_on ? PDU_ST_ON : PDU_ST_OFF, now_ms);
@@ -170,11 +236,12 @@ void pdu_step(pdu_t *p, uint32_t now_ms)
     if (dms == 0u) {
         return;
     }
+    bus_step(p, dt_s);
     for (int i = 0; i < PDU_CH_COUNT; i++) {
         step_channel(p, (pdu_ch_t)i, now_ms, dt_s);
     }
     if (p->tlm_period_ms != 0u && (now_ms - p->tlm_last_ms) >= p->tlm_period_ms) {
-        char buf[128];
+        char buf[160];
         p->tlm_last_ms = now_ms;
         const size_t n = pdu_format_telemetry(p, now_ms, buf, sizeof buf);
         p->io->write(buf, n);
@@ -185,13 +252,14 @@ size_t pdu_format_telemetry(const pdu_t *p, uint32_t now_ms, char *buf, size_t l
 {
     const pdu_chan_t *a = &p->ch[PDU_CH_IN];
     const pdu_chan_t *b = &p->ch[PDU_CH_1];
-    const int n = snprintf(buf, len, "T,%lu,%ld,%ld,%s,%s,%lu,%lu,%d,%d,%lu,%lu\r\n",
+    const int n = snprintf(buf, len, "T,%lu,%ld,%ld,%s,%s,%lu,%lu,%d,%d,%lu,%lu,%ld,%s\r\n",
                            (unsigned long)now_ms,
                            (long)(a->i_a * 1000.0f + 0.5f), (long)(b->i_a * 1000.0f + 0.5f),
                            pdu_state_name(a->state), pdu_state_name(b->state),
                            (unsigned long)pdu_i2t_percent(a), (unsigned long)pdu_i2t_percent(b),
                            a->flt ? 1 : 0, b->flt ? 1 : 0,
-                           (unsigned long)a->trips, (unsigned long)b->trips);
+                           (unsigned long)a->trips, (unsigned long)b->trips,
+                           (long)(p->bus.v * 1000.0f + 0.5f), pdu_bus_name(p->bus.st));
     if (n < 0) {
         return 0u;
     }
@@ -247,7 +315,8 @@ void pdu_command(pdu_t *p, const char *line, uint32_t now_ms)
         return;
     }
     if (strcmp(cmd, "HELP") == 0) {
-        out(p, "ON|OFF|RST <IN|CH1>; STAT; TLM <ms|0>; SET <IN|CH1> <IR|K|RETRY|BASE> <deger>\r\n");
+        out(p, "ON|OFF|RST <IN|CH1>; STAT; TLM <ms|0>; SET <IN|CH1> <IR|K|RETRY|BASE> <deger>; "
+               "BUS [RST]; CAL <volt>\r\n");
         return;
     }
     if (strcmp(cmd, "STAT") == 0) {
@@ -263,7 +332,47 @@ void pdu_command(pdu_t *p, const char *line, uint32_t now_ms)
             return;
         }
         p->tlm_period_ms = (uint32_t)v;
-        out(p, "#T,t_ms,in_mA,ch1_mA,in_st,ch1_st,in_i2t_pct,ch1_i2t_pct,in_flt,ch1_flt,in_trips,ch1_trips\r\n");
+        out(p, "#T,t_ms,in_mA,ch1_mA,in_st,ch1_st,in_i2t_pct,ch1_i2t_pct,in_flt,ch1_flt,in_trips,ch1_trips,"
+               "vbus_mV,bus\r\n");
+        out(p, "OK\r\n");
+        return;
+    }
+
+    if (strcmp(cmd, "BUS") == 0) {
+        pdu_bus_mon_t *b = &p->bus;
+        if (a1 != NULL && strcmp(a1, "RST") == 0) {
+            bus_reset_minmax(b);
+            b->n_low = 0u;
+            b->n_high = 0u;
+        } else if (a1 != NULL) {
+            out(p, "ERR BUS [RST]\r\n");
+            return;
+        }
+        char buf[128];
+        snprintf(buf, sizeof buf, "B,%s,V=%ldmV,MIN=%ldmV,MAX=%ldmV,N_LOW=%lu,N_HIGH=%lu,DIV=%ld\r\n",
+                 pdu_bus_name(b->st), (long)(b->v * 1000.0f + 0.5f), (long)(b->v_min * 1000.0f + 0.5f),
+                 (long)(b->v_max * 1000.0f + 0.5f), (unsigned long)b->n_low, (unsigned long)b->n_high,
+                 (long)(b->div * 1000.0f + 0.5f));
+        out(p, buf);
+        out(p, "OK\r\n");
+        return;
+    }
+    if (strcmp(cmd, "CAL") == 0) {
+        /* Multimetreyle olculen gercek bara gerilimi verilir; bolucu orani buna gore duzeltilir. */
+        char *end = NULL;
+        const float v = (a1 != NULL) ? strtof(a1, &end) : -1.0f;
+        if (a1 == NULL || *end != '\0' || !(v >= 5.0f && v <= 60.0f) || p->bus.v < 1.0f) {
+            out(p, "ERR CAL <5..60 V>, bara enerjili olmali\r\n");
+            return;
+        }
+        const float k = v / p->bus.v;
+        if (k < 0.9f || k > 1.1f) {
+            out(p, "ERR CAL duzeltme >%10, kablolama/bolucuyu kontrol et\r\n");
+            return;
+        }
+        p->bus.div *= k;
+        p->bus.v = v;
+        bus_reset_minmax(&p->bus);
         out(p, "OK\r\n");
         return;
     }

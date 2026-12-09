@@ -7,9 +7,9 @@ Her sayının kaynağı satırında yazılı. "Doğrulanmadı" yazanlar ölçüm
 | Rejim | Gerilim | Tasarım cevabı |
 |---|---|---|
 | Normal | 22–29 V | Tüm bloklar tam performans |
-| Anormal / geçici aşırı gerilim | 50 V'a kadar | TVS iletmez (VBR ≥ 50 V), U1 OVP 55,6 V'ta keser, buck 60 V+ dayanır |
-| Geçici düşük gerilim | 18 V'a kadar | U1 UVLO 15,46 V'un üstünde, kanal açık kalır |
-| Acil / marş | 16–29 V / 12–29 V | 16 V'ta çalışır. **12 V marş desteklenmez** (UVLO dahili 15,46 V), bilinen sapma |
+| Anormal / geçici aşırı gerilim | 50 V'a kadar | TVS iletmez (VBR ≥ 50 V), U1 OVP 55,5 V'ta keser, buck 60 V+ dayanır. CH1 dahili OVP 34,3 V'ta bilerek keser |
+| Geçici düşük gerilim | 18 V'a kadar | U1/U3 UVLO 10,3 V kapanışın üstünde, kanallar açık kalır |
+| Acil / marş | 16–29 V / 12–29 V | UVLO bölücüleriyle açılış 11,05 V (en kötü +%2: 11,3 V) → 12 V marşta çalışır. Akım marjı için §6 |
 | Ters polarite | −28 V | TPS2663 ters akım blokajı + çift yönlü TVS |
 
 ## 1. Giriş koruması — D1, U1 (TPS26631)
@@ -26,12 +26,22 @@ Her sayının kaynağı satırında yazılı. "Doğrulanmadı" yazanlar ölçüm
 
 | İşlev | Eleman | Değer | Sonuç |
 |---|---|---|---|
-| OVP | R1 / R2 | 453 kΩ / 10 kΩ | Kesme 55,6 V, geri dönüş 51,9 V |
-| UVLO | UVLO → GND (dahili) | — | 15,46 V açılış / 14,47 V kapanış |
+| UVLO + OVP | R1 / R21 / R2 (tek zincir) | 412 kΩ / 40,2 kΩ / 10 kΩ | UVLO 11,05 V açılış / 10,33 V kapanış; OVP 55,5 V kesme / 51,9 V geri dönüş |
 | Akım sınırı | R3 | 3,57 kΩ | I_LIM = 18 / R[kΩ] = **5,04 A** |
 | Akım ölçümü | R4 | 13,7 kΩ | V_IMON = 27,9 µA/A × 13,7 kΩ = **0,382 V/A**, 3,3 V ≈ 8,6 A |
 | Yumuşak başlatma | C1 (dVdT) | 47 nF | ~0,5 A inrush @ 470 µF (önceki oturum hesabı, T6'da ölçülecek) |
 | Hata modu | MODE açık | — | Latch, firmware SHDN ile resetler |
+
+**UVLO/OVP zinciri** (TPS2663 datasheet §9.2.2.2, Denklem 9–10; V(UVLOR) = V(OVPR) = 1,2 V ±%2,
+V(UVLOF) = V(OVPF) = 1,122 V). IN — R1 — UVLO — R21 — OVP — R2 — GND, R_T = 462,2 kΩ:
+
+$$V_{OV} = 1{,}2 \cdot \frac{R_T}{R_2} = 1{,}2 \cdot \frac{462{,}2}{10} = 55{,}5\ \text{V}, \qquad
+V_{UV} = 1{,}2 \cdot \frac{R_T}{R_{21}+R_2} = 1{,}2 \cdot \frac{462{,}2}{50{,}2} = 11{,}05\ \text{V}$$
+
+- Kapanış: 1,122 × 9,207 = **10,33 V**. 704 geçici düşük gerilim (18 V) ve marş (12 V) bunun üstünde.
+- Ters polarite: datasheet UVLO–IN arası en az 300 kΩ ister; R1 = 412 kΩ ✓.
+- Zincir akımı 28 V'ta 61 µA; pin kaçağının 20 katından fazla (datasheet koşulu).
+- Tek zincir iki ayrı bölücüye göre bir direnç az ve U1'in UVLO/OVP pinleri yan yana olduğu için yerleşimi doğal.
 
 Kayıp: tam yükte giriş akımı ≈ 3,6 A (aşağıda). P = I²·RON = 3,6² × 0,031 ≈ **0,40 W**. HTSSOP-20 EP + termal vialar + iç GND düzlemi yeterli.
 
@@ -50,7 +60,7 @@ buck'ı kararsız yapabilir.
 - R5 = 0,68 Ω ≈ Z₀ seçildi.
 - C7 = 47 µF ≈ 5 × C, R5'i DC'den ayırır, kayıp yalnızca AC'de oluşur.
 
-**L1 (Bourns SRP7028A-4R7M):** Isat 10 A, Irms 5,5 A, DCR ≤ 40 mΩ. Buck giriş akımı en fazla ≈ 1,2 A @ 14,5 V (UVLO sınırı), marj geniş.
+**L1 (Bourns SRP7028A-4R7M):** Isat 10 A, Irms 5,5 A, DCR ≤ 40 mΩ. Buck giriş akımı en fazla ≈ 1,6 A @ 11 V (UVLO sınırı: 15 W / 0,85 / 11 V), marj geniş.
 
 ## 3. Buck 28 V → 5 V — U2 (TPS54560B), L2, D2
 
@@ -91,6 +101,8 @@ Buna ESR/ESL eklenir. T7'de ölçülecek.
 | Akım sınırı | R10 | 6,04 kΩ | 18/6,04 = **2,98 A** (±%7) |
 | Akım ölçümü | R11 | 30,1 kΩ | **0,840 V/A**, 3,3 V ≈ 3,93 A |
 | Yumuşak başlatma | C17 | 47 nF | Giriş ile aynı |
+| UVLO | R22 / R23 | 510 kΩ / 62 kΩ | 1,2 × 572/62 = **11,07 V** açılış, 1,122 × 9,226 = 10,35 V kapanış |
+| OVP | OVP → GND (dahili) | — | 34,3 V kesme (datasheet V(IN_SYS_OVP)); 704 +50 V geçici rejimde CH1 yükünü korur |
 | Serbest geçiş | D3 SS110 | 100 V / 1 A | Endüktif yük kapanışında OUT'un negatife inmesini kelepçeler |
 
 Kayıp: 3 A × 3 A × 31 mΩ = **0,28 W**.
@@ -104,7 +116,23 @@ Kayıp: 3 A × 3 A × 31 mΩ = **0,28 W**.
 | 3,0 A | 1,0 s |
 | > 3,0 A | Donanım ILIM devreye girer, ~25 ms hata zamanlayıcısı sonrası latch |
 
-## 5. Akım bütçesi
+## 5. Bara gerilimi ölçümü — R24, R25, C20
+
++28V_PROT → R24 200 kΩ → MCU_VBUS → R25 10 kΩ → GND, C20 10 nF. J3-8 → Nucleo A2 (PA4, ADC1_IN4).
+
+| Büyüklük | Değer |
+|---|---|
+| Oran | (200 + 10) / 10 = **21** |
+| Tam ölçek (3,3 V) | 69,3 V; 704 +50 V → 2,38 V, OVP 55,5 V → 2,64 V |
+| Çözünürlük | 69,3 / 4095 = 17 mV/LSB |
+| Filtre | Thevenin 9,52 kΩ × 10 nF → τ = 95 µs (firmware ayrıca 2 ms IIR) |
+| Bölücü akımı | 28 V / 210 kΩ = 133 µA, 3,7 mW |
+| Hata bütçesi | Dirençler ±%1 → oran ±%2; Nucleo 3,3 V referansı doğrulanmadı → `CAL` komutuyla multimetreye kalibre edilir |
+
+- TVS kelepçe seviyesinde (72,7 V) ADC pini 3,46 V görür; fazla akım 200 kΩ ile ~10 µA'e sınırlı, STM32 giriş koruma diyotunun enjeksiyon sınırının çok altında.
+- Ölçüm +28V_PROT'ta (U1 çıkışı) yapılır: U1 açıkken bara gerilimine eşittir (RON düşümü 3,6 A'de 0,11 V). U1 kapalıyken 0 okunur; bu da "U1 kesti" bilgisidir.
+
+## 6. Akım bütçesi
 
 | Yük | Akım @ 28 V |
 |---|---|
@@ -112,7 +140,12 @@ Kayıp: 3 A × 3 A × 31 mΩ = **0,28 W**.
 | 5 V × 3 A / %85 verim | 0,63 A |
 | **Toplam** | **3,6 A** < U1 ILIM 5,04 A ✓ |
 
-## 6. PCB
+**12 V marşta:** 5 V tarafı sabit güç çeker (15 W / 0,85 / 12 V = 1,47 A). CH1 yükü dirençselse akımı
+gerilimle düşer (28 V'ta 3 A → 12 V'ta 1,29 A), toplam 2,8 A ✓. CH1 yükü **sabit güçlü** ise (ör. DC-DC
+girişli yük, 84 W) 12 V'ta 7 A ister: U1 ILIM'e (en kötü 4,69 A) takılır. Bu durumda CH1 marş bitene kadar
+kapalı tutulmalı (firmware'de CH1 `boot_on = false` bu yüzden varsayılan).
+
+## 7. PCB
 
 **Stackup:** 4 katman, 1,6 mm (JLC04161H-7628 sınıfı).
 

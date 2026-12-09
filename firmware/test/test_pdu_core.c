@@ -9,6 +9,7 @@
 static bool g_en[PDU_CH_COUNT];
 static bool g_flt[PDU_CH_COUNT];
 static uint16_t g_adc[PDU_CH_COUNT];
+static uint16_t g_vbus;
 static char g_out[4096];
 static size_t g_out_n;
 static int g_fail, g_pass;
@@ -16,6 +17,7 @@ static int g_fail, g_pass;
 static void f_set_en(pdu_ch_t ch, bool on) { g_en[ch] = on; }
 static bool f_read_flt(pdu_ch_t ch) { return g_flt[ch]; }
 static uint16_t f_read_adc(pdu_ch_t ch) { return g_adc[ch]; }
+static uint16_t f_read_vbus(void) { return g_vbus; }
 static void f_write(const char *s, size_t n)
 {
     if (g_out_n + n < sizeof g_out) {
@@ -24,7 +26,7 @@ static void f_write(const char *s, size_t n)
         g_out[g_out_n] = '\0';
     }
 }
-static const pdu_io_t k_io = {f_set_en, f_read_flt, f_read_adc, f_write};
+static const pdu_io_t k_io = {f_set_en, f_read_flt, f_read_adc, f_read_vbus, f_write};
 
 #define CHECK(cond, ...) do { if (cond) { g_pass++; } else { g_fail++; \
     printf("FAIL %s:%d: ", __FILE__, __LINE__); printf(__VA_ARGS__); printf("\n"); } } while (0)
@@ -32,11 +34,21 @@ static const pdu_io_t k_io = {f_set_en, f_read_flt, f_read_adc, f_write};
 static pdu_t P;
 static uint32_t T;
 
+/* Bara gerilimi -> ADC kodu (varsayilan 21:1 bolucu, 3.3 V referans). */
+static uint16_t volts_to_code(float v)
+{
+    float code = v / 21.0f / 3.3f * 4095.0f;
+    if (code > 4095.0f) code = 4095.0f;
+    if (code < 0.0f) code = 0.0f;
+    return (uint16_t)(code + 0.5f);
+}
+
 static void reset(void)
 {
     pdu_ch_cfg_t cfg[PDU_CH_COUNT];
     memset(g_en, 0, sizeof g_en); memset(g_flt, 0, sizeof g_flt); memset(g_adc, 0, sizeof g_adc);
     g_out_n = 0; g_out[0] = '\0';
+    g_vbus = volts_to_code(28.0f);
     T = 1000;
     pdu_default_cfg(cfg);
     pdu_init(&P, &k_io, cfg, T);
@@ -257,6 +269,102 @@ static void test_telemetry(void)
     CHECK(strcmp(sa, "ON") == 0 && strcmp(sb, "ON") == 0, "durumlar %s %s", sa, sb);
 }
 
+static void test_vbus_scaling(void)
+{
+    reset();
+    /* 28 V -> 1.3333 V -> kod 1655 */
+    CHECK(volts_to_code(28.0f) == 1655, "kod=%u", volts_to_code(28.0f));
+    CHECK(fabsf(pdu_adc_to_vbus(&P, 1655) - 28.0f) < 0.02f, "28 V -> %f", pdu_adc_to_vbus(&P, 1655));
+    /* Tam olcek 69.3 V: 704 +50 V gecici rejimi olcum araliginda */
+    CHECK(fabsf(pdu_adc_to_vbus(&P, 4095) - 69.3f) < 0.01f, "tam olcek %f", pdu_adc_to_vbus(&P, 4095));
+    CHECK(P.bus.st == PDU_BUS_NORMAL && fabsf(P.bus.v - 28.0f) < 0.02f, "acilis 28 V NORMAL");
+}
+
+static void test_bus_classes(void)
+{
+    reset();
+    /* 704 tipi cukur: 28 -> 18 V (50 ms) -> 28 V */
+    g_vbus = volts_to_code(18.0f);
+    run_ms(50);
+    CHECK(P.bus.st == PDU_BUS_LOW && P.bus.n_low == 1, "cukur LOW (%s, n=%lu)",
+          pdu_bus_name(P.bus.st), (unsigned long)P.bus.n_low);
+    CHECK(fabsf(P.bus.v_min - 18.0f) < 0.05f, "min %f", P.bus.v_min);
+    /* Histerezis: 22.1 V hala LOW, 22.4 V NORMAL */
+    g_vbus = volts_to_code(22.1f);
+    run_ms(30);
+    CHECK(P.bus.st == PDU_BUS_LOW, "22.1 V histerezis icinde LOW kalmali");
+    g_vbus = volts_to_code(22.4f);
+    run_ms(30);
+    CHECK(P.bus.st == PDU_BUS_NORMAL, "22.4 V NORMAL");
+    /* +50 V gecici rejim */
+    g_vbus = volts_to_code(50.0f);
+    run_ms(30);
+    CHECK(P.bus.st == PDU_BUS_HIGH && P.bus.n_high == 1, "50 V HIGH");
+    CHECK(fabsf(P.bus.v_max - 50.0f) < 0.05f, "max %f", P.bus.v_max);
+    g_vbus = volts_to_code(28.0f);
+    run_ms(30);
+    CHECK(P.bus.st == PDU_BUS_NORMAL && P.bus.n_low == 1 && P.bus.n_high == 1, "28 V geri NORMAL");
+    /* Kanallar bara sinifindan etkilenmez (koruma donanimda: UVLO/OVP) */
+    CHECK(P.ch[PDU_CH_IN].state == PDU_ST_ON, "IN acik kalmali");
+}
+
+static void test_bus_noise_no_chatter(void)
+{
+    reset();
+    /* 22 V esiginde +-0.1 V gurultu: tek LOW gecisi, titresim yok */
+    g_vbus = volts_to_code(21.9f);
+    run_ms(20);
+    for (int i = 0; i < 200; i++) {
+        g_vbus = volts_to_code((i & 1) ? 22.1f : 21.9f);
+        run_ms(1);
+    }
+    CHECK(P.bus.n_low == 1, "titresim: n_low=%lu", (unsigned long)P.bus.n_low);
+}
+
+static void test_bus_commands(void)
+{
+    reset();
+    run_ms(10);
+    cmd("BUS");
+    CHECK(strstr(g_out, "B,NORMAL,V=28") != NULL && strstr(g_out, "OK") != NULL, "BUS: %s", g_out);
+    g_vbus = volts_to_code(16.0f);
+    run_ms(20);
+    cmd("BUS RST");
+    CHECK(P.bus.n_low == 0 && fabsf(P.bus.v_min - P.bus.v) < 1e-6f, "BUS RST sayac/min");
+    g_vbus = volts_to_code(28.0f);
+    run_ms(30);
+    /* CAL: kart 28.0 V okuyor, multimetre 28.3 V diyor */
+    cmd("CAL 28.3");
+    CHECK(strcmp(g_out, "OK\r\n") == 0, "CAL: %s", g_out);
+    CHECK(fabsf(pdu_adc_to_vbus(&P, volts_to_code(28.0f)) - 28.3f) < 0.03f, "CAL sonrasi olcek");
+    cmd("CAL 40");
+    CHECK(strncmp(g_out, "ERR", 3) == 0, ">%%10 duzeltme reddedilmeli");
+    cmd("CAL 3");
+    CHECK(strncmp(g_out, "ERR", 3) == 0, "aralik disi CAL");
+    cmd("BUS X");
+    CHECK(strncmp(g_out, "ERR", 3) == 0, "BUS X");
+}
+
+static void test_telemetry_vbus(void)
+{
+    reset();
+    g_vbus = volts_to_code(27.5f);
+    run_ms(30);
+    char buf[160];
+    pdu_format_telemetry(&P, T, buf, sizeof buf);
+    /* son iki alan: vbus_mV,bus */
+    const char *last = strrchr(buf, ',');
+    CHECK(last != NULL && strncmp(last, ",NORMAL\r\n", 9) == 0, "bus alani: %s", buf);
+    long mv = 0;
+    const char *p = last - 1;
+    while (p > buf && *p != ',') p--;
+    mv = strtol(p + 1, NULL, 10);
+    CHECK(labs(mv - 27500) <= 30, "vbus_mV=%ld", mv);
+    int commas = 0;
+    for (const char *q = buf; *q; q++) commas += (*q == ',');
+    CHECK(commas == 13, "alan sayisi (T + 13 alan) (virgul=%d)", commas);
+}
+
 static void test_tick_wraparound(void)
 {
     reset();
@@ -287,6 +395,11 @@ int main(void)
     test_commands();
     test_telemetry();
     test_tick_wraparound();
+    test_vbus_scaling();
+    test_bus_classes();
+    test_bus_noise_no_chatter();
+    test_bus_commands();
+    test_telemetry_vbus();
     printf("%d gecti, %d kaldi\n", g_pass, g_fail);
     return g_fail ? 1 : 0;
 }

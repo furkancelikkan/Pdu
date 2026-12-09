@@ -10,7 +10,9 @@
  *   J3-5 MCU_CH1_EN-> D4  PB5   cikis, push-pull (yuksek = CH1 acik)
  *   J3-6 CH1_FLT   -> D5  PB4   giris (kartta 10k pull-up; dusuk = hata)
  *   J3-7 CH1_IMON  -> A1  PA1   ADC1_IN1
- *   J3-8 GND       -> CN6-6 GND
+ *   J3-8 MCU_VBUS  -> A2  PA4   ADC1_IN4 (bara / 21; 3.3 V = 69.3 V)
+ *   J3-9 GND       -> CN6-6 GND
+ *   J3-10 GND      -> CN6-7 GND
  * Telemetri: USART2 (PA2/PA3) -> ST-LINK sanal COM portu, 115200 8N1.
  * Not: PB3/PB4 resetten sonra JTAG pinleridir; SWD (PA13/PA14) etkilenmez.
  */

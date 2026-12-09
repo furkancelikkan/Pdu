@@ -76,12 +76,15 @@ static bool io_read_flt(pdu_ch_t ch)
     return HAL_GPIO_ReadPin(k_pins[ch].flt_port, k_pins[ch].flt_pin) == GPIO_PIN_RESET;
 }
 
-static uint16_t io_read_adc(pdu_ch_t ch)
+/* Tek kanal, 4x asiri ornekleme. Tum analog girislerde 10 nF filtre kondansatoru var
+ * (IMON: 1k/10 nF, VBUS: 9.5k/10 nF); ornekleme kapasitesi (~4 pF) bu kondansatorden
+ * beslendiginden 84 cevrim yeterli. */
+static uint16_t adc_read(uint32_t channel)
 {
     ADC_ChannelConfTypeDef c = {0};
-    c.Channel = k_pins[ch].adc_ch;
+    c.Channel = channel;
     c.Rank = 1u;
-    c.SamplingTime = ADC_SAMPLETIME_84CYCLES; /* IMON: 1k + 10 nF RC, kaynak empedansi dusuk */
+    c.SamplingTime = ADC_SAMPLETIME_84CYCLES;
     if (HAL_ADC_ConfigChannel(&hadc1, &c) != HAL_OK) {
         return 0u;
     }
@@ -96,12 +99,23 @@ static uint16_t io_read_adc(pdu_ch_t ch)
     return (uint16_t)(sum / 4u);
 }
 
+static uint16_t io_read_adc(pdu_ch_t ch)
+{
+    return adc_read(k_pins[ch].adc_ch);
+}
+
+/* J3-8 MCU_VBUS -> A2 PA4 ADC1_IN4 */
+static uint16_t io_read_vbus(void)
+{
+    return adc_read(ADC_CHANNEL_4);
+}
+
 static void io_write(const char *s, size_t n)
 {
     (void)HAL_UART_Transmit(&huart2, (const uint8_t *)s, (uint16_t)n, 50u);
 }
 
-static const pdu_io_t k_io = {io_set_en, io_read_flt, io_read_adc, io_write};
+static const pdu_io_t k_io = {io_set_en, io_read_flt, io_read_adc, io_read_vbus, io_write};
 
 void pdu_board_led(bool on)
 {
@@ -135,7 +149,7 @@ static void gpio_init(void)
 
     g.Mode = GPIO_MODE_ANALOG;
     g.Pull = GPIO_NOPULL;
-    g.Pin = GPIO_PIN_0 | GPIO_PIN_1; /* PA0/PA1 IMON */
+    g.Pin = GPIO_PIN_0 | GPIO_PIN_1 | GPIO_PIN_4; /* PA0/PA1 IMON, PA4 VBUS */
     HAL_GPIO_Init(GPIOA, &g);
 }
 

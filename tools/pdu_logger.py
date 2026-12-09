@@ -20,7 +20,8 @@ except ImportError:  # pragma: no cover
     sys.exit("pyserial gerekli: pip install pyserial")
 
 ALANLAR = ["t_ms", "in_mA", "ch1_mA", "in_st", "ch1_st", "in_i2t_pct",
-           "ch1_i2t_pct", "in_flt", "ch1_flt", "in_trips", "ch1_trips"]
+           "ch1_i2t_pct", "in_flt", "ch1_flt", "in_trips", "ch1_trips",
+           "vbus_mV", "bus"]
 
 
 def main() -> int:

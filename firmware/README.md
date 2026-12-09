@@ -43,13 +43,19 @@ Trip süresi `t = K / (I² − I_r²)`. Varsayılanlar:
 | `STAT` | Kanal başına durum satırı (`S,...`) |
 | `TLM 100` | Telemetri periyodu, ms (0 = kapalı, 10–60000) |
 | `SET CH1 IR 1.5` | Parametre: `IR` (A), `K` (A²s, 0 = I²t kapalı), `RETRY`, `BASE` (ms) |
+| `BUS` / `BUS RST` | Bara gerilimi: sınıf, anlık/min/maks, LOW/HIGH olay sayaçları (`RST` sıfırlar) |
+| `CAL 28.3` | Multimetreyle ölçülen bara gerilimini ver; bölücü oranı buna göre düzeltilir (±%10 sınırı) |
 | `HELP` | Yardım |
 
 Telemetri satırı:
 ```
-T,t_ms,in_mA,ch1_mA,in_st,ch1_st,in_i2t_pct,ch1_i2t_pct,in_flt,ch1_flt,in_trips,ch1_trips
-T,12500,1502,1249,ON,ON,0,0,0,0,0,0
+T,t_ms,in_mA,ch1_mA,in_st,ch1_st,in_i2t_pct,ch1_i2t_pct,in_flt,ch1_flt,in_trips,ch1_trips,vbus_mV,bus
+T,12500,1502,1249,ON,ON,0,0,0,0,0,0,28012,NORMAL
 ```
+`bus` sınıfları MIL-STD-704F 28 V normal kararlı durum sınırlarından gelir: `LOW` < 22 V,
+`HIGH` > 29 V, 0,3 V histerezis. Sınıf yalnızca raporlanır; koruma donanımdadır
+(U1 UVLO 11,05 V / OVP 55,5 V, U3 UVLO 11,07 V / OVP 34,3 V). Min/maks değerleri 2 ms
+filtreden sonra tutulur; 704 çukur/kesinti testinde kartın kendi kaydı olarak kullanılır.
 Kayıt için `tools/pdu_logger.py` kullanılır.
 
 ## Kablolama (J3 → NUCLEO-F401RE)
@@ -65,7 +71,9 @@ Pin eşlemesi UM1724 Tablo 16'dan alındı.
 | 5 | MCU_CH1_EN | D4 | PB5 |
 | 6 | CH1_FLT | D5 | PB4 |
 | 7 | MCU_CH1_IMON | A1 | PA1 / ADC1_IN1 |
-| 8 | GND | CN6-6 | — |
+| 8 | MCU_VBUS | A2 | PA4 / ADC1_IN4 (bara ÷ 21, tam ölçek 69,3 V) |
+| 9 | GND | CN6-6 | — |
+| 10 | GND | CN6-7 | — |
 
 ## Derleme
 
@@ -80,8 +88,8 @@ CubeIDE kullanmak istersen `core/` ve `stm32/src/pdu_board.c` dosyalarını Cube
 
 ## Doğrulama durumu
 
-- [x] 51 birim testi geçiyor: ölçekleme, I²t trip süresi (±%2), termal hafıza, retry/backoff/lockout,
-      FLT blanking, komut ayrıştırıcı, tick taşması.
-- [x] `arm-none-eabi-gcc 13.2` ile derleniyor: 34 KB flash, 3,7 KB RAM.
+- [x] 74 birim testi geçiyor: ölçekleme, I²t trip süresi (±%2), termal hafıza, retry/backoff/lockout,
+      FLT blanking, komut ayrıştırıcı, tick taşması, bara sınıfları + histerezis, `BUS`/`CAL`, telemetri alanları.
+- [x] `arm-none-eabi-gcc 13.2` ile derleniyor: 35 KB flash, 3,7 KB RAM.
 - [ ] Gerçek kartta doğrulanmadı. IMON kazancı ±%6 toleranslı; bring-up'ta kalibre edilecek
-      (bkz. `docs/test_plani.md` T9).
+      (bkz. `docs/test_plani.md` T9). VBUS ölçümü T14'te `CAL` ile kalibre edilecek.

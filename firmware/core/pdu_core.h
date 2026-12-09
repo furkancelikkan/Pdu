@@ -10,6 +10,8 @@
  *   2) Bu modul: yazilim I2t (asiri yuk), termal hafiza ile. Donanim sinirinin altindaki
  *      surekli asiri yukleri yakalar; SSPC davranisi.
  *   3) Yeniden deneme (retry) + geri cekilme (backoff) + kilitlenme (lockout).
+ * Ayrica bara gerilimini izler (NORMAL/LOW/HIGH, min/max, olay sayaclari):
+ * MIL-STD-704 tipi cukur/kesinti testlerinde kart kendi kaydini tutar.
  */
 #ifndef PDU_CORE_H
 #define PDU_CORE_H
@@ -50,8 +52,25 @@ typedef struct {
     void (*set_en)(pdu_ch_t ch, bool on);  /**< true: eFuse SHDN yuksek (acik). */
     bool (*read_flt)(pdu_ch_t ch);         /**< true: FLT aktif (pin dusuk). */
     uint16_t (*read_adc)(pdu_ch_t ch);     /**< 12 bit IMON olcumu. */
+    uint16_t (*read_vbus)(void);           /**< 12 bit bara gerilimi (bolucu) olcumu. */
     void (*write)(const char *s, size_t n);/**< UART cikisi. */
 } pdu_io_t;
+
+/** Bara (giris) gerilimi sinifi. Esikler MIL-STD-704F 28 V normal kararli
+ *  durum sinirlari (22-29 V); acil durum/mars rejimleri LOW olarak gorunur. */
+typedef enum { PDU_BUS_NORMAL = 0, PDU_BUS_LOW, PDU_BUS_HIGH } pdu_bus_t;
+
+typedef struct {
+    float v;          /**< Filtreli bara gerilimi [V]. */
+    float v_min;      /**< BUS RST'den beri en dusuk deger [V]. */
+    float v_max;      /**< BUS RST'den beri en yuksek deger [V]. */
+    float div;        /**< Bolucu orani (R24+R25)/R25; CAL ile ince ayar. */
+    float lo_v;       /**< Bu degerin altina inince LOW. */
+    float hi_v;       /**< Bu degerin ustune cikinca HIGH. */
+    pdu_bus_t st;
+    uint32_t n_low;   /**< NORMAL->LOW gecis sayisi. */
+    uint32_t n_high;  /**< NORMAL->HIGH gecis sayisi. */
+} pdu_bus_mon_t;
 
 typedef struct {
     pdu_ch_cfg_t cfg;
@@ -68,6 +87,7 @@ typedef struct {
 typedef struct {
     const pdu_io_t *io;
     pdu_chan_t ch[PDU_CH_COUNT];
+    pdu_bus_mon_t bus;
     uint32_t last_ms;
     uint32_t tlm_period_ms;  /**< 0 = telemetri kapali. */
     uint32_t tlm_last_ms;
@@ -79,6 +99,12 @@ typedef struct {
 #define PDU_ADC_VREF_DEFAULT 3.3f
 /** Akim filtresi zaman sabiti (1. derece IIR). */
 #define PDU_I_FILTER_TAU_MS 2.0f
+/** VBUS bolucu: R24 200k / R25 10k -> 21:1 (3.3 V ADC = 69.3 V). */
+#define PDU_VBUS_DIV_DEFAULT 21.0f
+#define PDU_BUS_LO_V 22.0f
+#define PDU_BUS_HI_V 29.0f
+/** Sinif gecislerinde histerezis (gurultude titresmesin). */
+#define PDU_BUS_HYST_V 0.3f
 
 /** Varsayilan konfigurasyon (kart degerleriyle, bkz. docs/hesaplar.md). */
 void pdu_default_cfg(pdu_ch_cfg_t cfg[PDU_CH_COUNT]);
@@ -96,7 +122,9 @@ size_t pdu_format_telemetry(const pdu_t *p, uint32_t now_ms, char *buf, size_t l
 
 /** Yardimcilar (test edilebilirlik icin disari acik). */
 float pdu_adc_to_amps(const pdu_t *p, pdu_ch_t ch, uint16_t code);
+float pdu_adc_to_vbus(const pdu_t *p, uint16_t code);
 const char *pdu_state_name(pdu_state_t s);
+const char *pdu_bus_name(pdu_bus_t b);
 /** I2t dolulugu yuzde olarak (0..100+). */
 uint32_t pdu_i2t_percent(const pdu_chan_t *c);
 
