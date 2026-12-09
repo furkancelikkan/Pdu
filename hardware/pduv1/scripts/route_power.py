@@ -12,6 +12,11 @@ V = lambda x, y: pcbnew.VECTOR2I(MM(x), MM(y))
 net = lambda n: b.FindNet(n)
 
 # ---- temizle ----
+# Koruma: sinyal rotasi yapildiktan sonra (In2/B.Cu'da iz varsa) bu betik rotayi da siler.
+if "--force" not in sys.argv and any(
+        t.GetLayer() in (pcbnew.In2_Cu, pcbnew.B_Cu) and t.Type() == pcbnew.PCB_TRACE_T
+        for t in b.GetTracks()):
+    sys.exit("Kartta sinyal rotasi var; bu betik tum izleri siler. Bilerek calistirmak icin --force.")
 for t in list(b.GetTracks()):
     b.Delete(t)
 for z in list(b.Zones()):
