@@ -1383,6 +1383,129 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "Connector:TestPoint"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0.762)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "TP"
+				(at 0 6.858 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "TestPoint"
+				(at 0 5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 5.08 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 5.08 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "test point"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "test point tp"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "Pin* Test*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "TestPoint_0_1"
+				(circle
+					(center 0 3.302)
+					(radius 0.762)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "TestPoint_1_1"
+				(pin passive line
+					(at 0 0 90)
+					(length 2.54)
+					(name "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 	)
 	(junction
 		(at 69.85 91.44)
@@ -1879,6 +2002,15 @@
 				)
 			)
 		)
+    (property "LCSC" "C22998" (at 173.99 123.19 0)
+      (effects (font (size 1.27 1.27)) (hide yes))
+    )
+    (property "MPN" "0603WAF3571T5E" (at 173.99 123.19 0)
+      (effects (font (size 1.27 1.27)) (hide yes))
+    )
+    (property "Manufacturer" "UNI-ROYAL" (at 173.99 123.19 0)
+      (effects (font (size 1.27 1.27)) (hide yes))
+    )
 		(pin "1"
 			(uuid "eebf82bc-cfa1-4d1a-8d85-02d42049a47e")
 		)
@@ -2039,6 +2171,15 @@
 				)
 			)
 		)
+    (property "LCSC" "C2866319" (at 127.0 97.79 0)
+      (effects (font (size 1.27 1.27)) (hide yes))
+    )
+    (property "MPN" "TPS26631PWPR" (at 127.0 97.79 0)
+      (effects (font (size 1.27 1.27)) (hide yes))
+    )
+    (property "Manufacturer" "Texas Instruments" (at 127.0 97.79 0)
+      (effects (font (size 1.27 1.27)) (hide yes))
+    )
 		(pin "17"
 			(uuid "287ae435-6568-4c29-b978-3456fa8e5edb")
 		)
@@ -2255,6 +2396,12 @@
 				)
 			)
 		)
+    (property "MPN" "1715721" (at 64.77 91.44 0)
+      (effects (font (size 1.27 1.27)) (hide yes))
+    )
+    (property "Manufacturer" "Phoenix Contact" (at 64.77 91.44 0)
+      (effects (font (size 1.27 1.27)) (hide yes))
+    )
 		(pin "2"
 			(uuid "7ba729fa-6af2-4745-8a7b-e3f6c8bd06ee")
 		)
@@ -2413,6 +2560,15 @@
 				)
 			)
 		)
+    (property "LCSC" "C107093" (at 160.02 121.92 0)
+      (effects (font (size 1.27 1.27)) (hide yes))
+    )
+    (property "MPN" "CC0603KRX7R9BB473" (at 160.02 121.92 0)
+      (effects (font (size 1.27 1.27)) (hide yes))
+    )
+    (property "Manufacturer" "YAGEO" (at 160.02 121.92 0)
+      (effects (font (size 1.27 1.27)) (hide yes))
+    )
 		(pin "1"
 			(uuid "1027a59b-f7c7-40ca-8544-3e793e2cfcb0")
 		)
@@ -2569,6 +2725,15 @@
 				)
 			)
 		)
+    (property "LCSC" "C22793" (at 186.69 123.19 0)
+      (effects (font (size 1.27 1.27)) (hide yes))
+    )
+    (property "MPN" "0603WAF1372T5E" (at 186.69 123.19 0)
+      (effects (font (size 1.27 1.27)) (hide yes))
+    )
+    (property "Manufacturer" "UNI-ROYAL" (at 186.69 123.19 0)
+      (effects (font (size 1.27 1.27)) (hide yes))
+    )
 		(pin "1"
 			(uuid "0155d6b3-b702-4d74-8615-e6095e34577c")
 		)
@@ -2650,6 +2815,15 @@
 				)
 			)
 		)
+    (property "LCSC" "C28233" (at 118.11 149.86 0)
+      (effects (font (size 1.27 1.27)) (hide yes))
+    )
+    (property "MPN" "CL21B104KCFNNNE" (at 118.11 149.86 0)
+      (effects (font (size 1.27 1.27)) (hide yes))
+    )
+    (property "Manufacturer" "Samsung" (at 118.11 149.86 0)
+      (effects (font (size 1.27 1.27)) (hide yes))
+    )
 		(pin "1"
 			(uuid "57025599-7398-415d-b161-bfa19ce5849a")
 		)
@@ -2806,6 +2980,15 @@
 				)
 			)
 		)
+    (property "LCSC" "C25804" (at 88.9 125.73 0)
+      (effects (font (size 1.27 1.27)) (hide yes))
+    )
+    (property "MPN" "0603WAF1002T5E" (at 88.9 125.73 0)
+      (effects (font (size 1.27 1.27)) (hide yes))
+    )
+    (property "Manufacturer" "UNI-ROYAL" (at 88.9 125.73 0)
+      (effects (font (size 1.27 1.27)) (hide yes))
+    )
 		(pin "1"
 			(uuid "7fb48f47-cd20-4b74-8569-0c9fe2019e39")
 		)
@@ -2887,6 +3070,15 @@
 				)
 			)
 		)
+    (property "LCSC" "C28233" (at 101.6 139.7 0)
+      (effects (font (size 1.27 1.27)) (hide yes))
+    )
+    (property "MPN" "CL21B104KCFNNNE" (at 101.6 139.7 0)
+      (effects (font (size 1.27 1.27)) (hide yes))
+    )
+    (property "Manufacturer" "Samsung" (at 101.6 139.7 0)
+      (effects (font (size 1.27 1.27)) (hide yes))
+    )
 		(pin "1"
 			(uuid "fdbdc834-3108-4e5a-a226-7ae79a654cc5")
 		)
@@ -2925,7 +3117,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "D_TVS"
+		(property "Value" "SMCJ45CA"
 			(at 102.87 95.2499 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2969,6 +3161,15 @@
 				)
 			)
 		)
+    (property "LCSC" "C41411750" (at 100.33 93.98 0)
+      (effects (font (size 1.27 1.27)) (hide yes))
+    )
+    (property "MPN" "SMCJ45CA" (at 100.33 93.98 0)
+      (effects (font (size 1.27 1.27)) (hide yes))
+    )
+    (property "Manufacturer" "Littelfuse" (at 100.33 93.98 0)
+      (effects (font (size 1.27 1.27)) (hide yes))
+    )
 		(pin "1"
 			(uuid "914c9116-ac32-4b2e-8dff-966a49432454")
 		)
@@ -3282,6 +3483,15 @@
 				)
 			)
 		)
+    (property "LCSC" "C28233" (at 135.89 139.7 0)
+      (effects (font (size 1.27 1.27)) (hide yes))
+    )
+    (property "MPN" "CL21B104KCFNNNE" (at 135.89 139.7 0)
+      (effects (font (size 1.27 1.27)) (hide yes))
+    )
+    (property "Manufacturer" "Samsung" (at 135.89 139.7 0)
+      (effects (font (size 1.27 1.27)) (hide yes))
+    )
 		(pin "1"
 			(uuid "3191ea72-d468-447b-b14f-cf1cfed307f6")
 		)
@@ -3746,6 +3956,15 @@
 				)
 			)
 		)
+    (property "LCSC" "C25818" (at 88.9 110.49 0)
+      (effects (font (size 1.27 1.27)) (hide yes))
+    )
+    (property "MPN" "0603WAF4533T5E" (at 88.9 110.49 0)
+      (effects (font (size 1.27 1.27)) (hide yes))
+    )
+    (property "Manufacturer" "UNI-ROYAL" (at 88.9 110.49 0)
+      (effects (font (size 1.27 1.27)) (hide yes))
+    )
 		(pin "1"
 			(uuid "8764adfe-7073-4918-a046-b6b63a2f86ac")
 		)
@@ -3801,4 +4020,327 @@
 		)
 		(uuid "ef7da224-4b43-42ec-b0a1-2267094822e6")
 	)
+	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 63.5 139.7 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "ac59f759-c889-4505-8543-73945a84e5e2")
+		(property "Reference" "TP1"
+			(at 63.5 137.16 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "TP_VIN"
+			(at 63.5 142.24 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Keystone_5000-5004_Miniature"
+			(at 68.58 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 68.58 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "test point"
+			(at 63.5 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+    (property "MPN" "5000" (at 63.5 139.7 0)
+      (effects (font (size 1.27 1.27)) (hide yes))
+    )
+    (property "Manufacturer" "Keystone" (at 63.5 139.7 0)
+      (effects (font (size 1.27 1.27)) (hide yes))
+    )
+		(pin "1"
+			(uuid "11c300d7-7286-444b-8f0b-69909d66a6b1")
+		)
+		(instances
+			(project "pduv1"
+				(path "/cd45e020-8c76-4c96-8a16-ab33dfda93f7/ff6fc7ea-b76e-4b6e-b07c-ac5a8efafc78"
+					(reference "TP1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "+28V_RAW"
+		(at 63.5 139.7 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "c98c247b-0a55-4b97-9b6a-fd5687baa25d")
+	)
+	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 81.28 139.7 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "491f243d-d0cf-4059-bab5-3cbe25413fe4")
+		(property "Reference" "TP2"
+			(at 81.28 137.16 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "TP_PROT"
+			(at 81.28 142.24 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Keystone_5000-5004_Miniature"
+			(at 86.36 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 86.36 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "test point"
+			(at 81.28 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+    (property "MPN" "5000" (at 81.28 139.7 0)
+      (effects (font (size 1.27 1.27)) (hide yes))
+    )
+    (property "Manufacturer" "Keystone" (at 81.28 139.7 0)
+      (effects (font (size 1.27 1.27)) (hide yes))
+    )
+		(pin "1"
+			(uuid "439ed29e-ee15-497d-93f5-dcad89884e94")
+		)
+		(instances
+			(project "pduv1"
+				(path "/cd45e020-8c76-4c96-8a16-ab33dfda93f7/ff6fc7ea-b76e-4b6e-b07c-ac5a8efafc78"
+					(reference "TP2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label "+28V_PROT"
+		(at 81.28 139.7 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "160c5b88-3d96-4a7d-ae60-2df6a164f2b2")
+	)
+  (symbol (lib_id "Connector:TestPoint") (at 99.06 139.7 0) (unit 1)
+    (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no)
+    (uuid "6c004193-2ffb-4ca5-b98f-9289b76d6838")
+    (property "Reference" "TP7"
+      (at 99.06 146.558 0)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+    )
+    (property "Value" "TP_GND"
+      (at 99.06 144.78 0)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+    )
+    (property "Footprint" "TestPoint:TestPoint_Keystone_5000-5004_Miniature"
+      (at 104.14 139.7 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+    )
+    (property "Datasheet" ""
+      (at 104.14 139.7 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+    )
+    (property "Description" "test point"
+      (at 99.06 139.7 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+    )
+    (property "MPN" "5001" (at 99.06 139.7 0)
+      (effects (font (size 1.27 1.27)) (hide yes))
+    )
+    (property "Manufacturer" "Keystone" (at 99.06 139.7 0)
+      (effects (font (size 1.27 1.27)) (hide yes))
+    )
+    (pin "1" (uuid "c6bed383-0c2b-4ed5-a6e7-e7b81c97732b"))
+    (instances
+      (project "pduv1"
+        (path "/cd45e020-8c76-4c96-8a16-ab33dfda93f7/ff6fc7ea-b76e-4b6e-b07c-ac5a8efafc78"
+          (reference "TP7")
+          (unit 1)
+        )
+      )
+    )
+  )
+  (symbol (lib_id "power:GND") (at 99.06 139.7 0) (unit 1)
+    (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no)
+    (uuid "ad2ef4d4-213c-4822-ad1b-8b43aee55f90")
+    (property "Reference" "#PWR106"
+      (at 99.06 133.35 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+    )
+    (property "Value" "GND"
+      (at 99.06 135.89 0)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+    )
+    (property "Footprint" ""
+      (at 99.06 139.7 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+    )
+    (property "Datasheet" ""
+      (at 99.06 139.7 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+    )
+    (property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+      (at 99.06 139.7 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+    )
+    (pin "1" (uuid "8a32e78f-d46e-4d98-b3f3-b51abf7605da"))
+    (instances
+      (project "pduv1"
+        (path "/cd45e020-8c76-4c96-8a16-ab33dfda93f7/ff6fc7ea-b76e-4b6e-b07c-ac5a8efafc78"
+          (reference "#PWR106")
+          (unit 1)
+        )
+      )
+    )
+  )
 )
