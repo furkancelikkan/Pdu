@@ -1,0 +1,33 @@
+name: firmware
+
+on:
+  push:
+    paths: ["firmware/**", ".github/workflows/firmware.yml"]
+  pull_request:
+    paths: ["firmware/**", ".github/workflows/firmware.yml"]
+
+jobs:
+  unit-tests:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Birim testleri (ASan + UBSan)
+        run: make -C firmware/test
+
+  arm-build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: ARM GCC
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends gcc-arm-none-eabi libnewlib-arm-none-eabi
+      - name: ST HAL/CMSIS
+        run: firmware/stm32/fetch_deps.sh
+      - name: Derle
+        run: make -C firmware/stm32 -j4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pdu_fw
+          path: |
+            firmware/stm32/build/pdu_fw.elf
+            firmware/stm32/build/pdu_fw.bin
+            firmware/stm32/build/pdu_fw.hex
