@@ -13,6 +13,10 @@ J3 ─▶ NUCLEO-F401RE: EN / FLT / IMON / VBUS ─▶ I²t SSPC firmware, bus m
 - **Safe without the microcontroller.** Short circuit, overvoltage, reverse polarity and inrush are handled by the eFuses.
 - **Firmware on top.** I²t overload trip with thermal memory, retry with exponential back-off and lockout, 704 NORMAL / LOW / HIGH bus classification with min/max capture, CSV telemetry.
 
+![PDU v1, KiCad 3D render](docs/images/pdu_v1_3d_iso.png)
+
+<sub>KiCad 3D render of the current layout (80 × 60 mm, 4 layers). The board has not been fabricated yet and signal routing is still in progress.</sub>
+
 ## Status
 
 | Stage | State |
@@ -23,6 +27,17 @@ J3 ─▶ NUCLEO-F401RE: EN / FLT / IMON / VBUS ─▶ I²t SSPC firmware, bus m
 | Fabrication, bring-up, test campaign | Not started; test plan written (T1–T16) |
 
 Nothing on this board has been measured yet. All values below are design values.
+
+## Board
+
+![PDU v1 top view](docs/images/pdu_v1_3d_top.png)
+
+- **Input, lower left:** J1, D1 (TVS) and the U1 eFuse.
+- **Filter, centre:** L1 and the C7 damping capacitor.
+- **5 V buck, lower right:** U2, D2 and L2, with the output on J4.
+- **28 V channel:** the U3 eFuse at the top, with the output on J2 at the right.
+- **Microcontroller header:** J3 at the top left goes to the NUCLEO-F401RE.
+- **Test points:** TP1 (raw input), TP2 (protected bus), TP4 (+5 V), TP5 (switch node), TP6 (CH1), and TP7/TP8 (GND).
 
 ## Key numbers
 
