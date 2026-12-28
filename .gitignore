@@ -12,3 +12,8 @@ _autosave-*
 .DS_Store
 Thumbs.db
 hardware/pduv1/.history/
+
+# Firmware
+firmware/stm32/deps/
+firmware/stm32/build/
+firmware/test/test_pdu_core

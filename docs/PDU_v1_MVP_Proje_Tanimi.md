@@ -1,6 +1,6 @@
 # 28 V Akıllı Güç Dağıtım Modülü — v1 MVP Proje Tanımı
 
-*Gemini araştırması + mevcut plan + datasheet kontrolleri. Hazırlanma: 14 Kasım 2026.*
+*Ön araştırma + mevcut plan + datasheet kontrolleri. Hazırlanma: 14 Kasım 2026.*
 
 ---
 
@@ -16,7 +16,7 @@
 - **Toplam efor tahmini:** ~65–70 saat (kendi tahminim, aşağıda kırılımı var). Haftada 6–10 saatle sığıyor.
 - **Tedarik:** Çin'den bireysel PCBA siparişini **birincil yol yapma** (gümrük kuralı değişti, aşağıda). Önce Türkiye'deki aracı firmalardan PCBA teklifi al, sonra karar ver.
 
-Gemini'nin en büyük iki katkısı: gümrük riski ve "kart Nucleo'suz çalışsın" fikri. En büyük iki hatası: **28 V hatta INA180 önermesi** (26 V'ta yanar) ve **MIL-STD-704 hattına SMBJ33A TVS koyması** (normal bir geçici rejimde ölür). Ayrıntılar §2'de.
+Ön araştırmanın en büyük iki katkısı: gümrük riski ve "kart Nucleo'suz çalışsın" fikri. En büyük iki hatası: **28 V hatta INA180 önermesi** (26 V'ta yanar) ve **MIL-STD-704 hattına SMBJ33A TVS koyması** (normal bir geçici rejimde ölür). Ayrıntılar §2'de.
 
 ---
 
@@ -35,9 +35,9 @@ Gemini'nin en büyük iki katkısı: gümrük riski ve "kart Nucleo'suz çalış
 
 ---
 
-## 2. Gemini'nin önerileri: aldım / reddettim
+## 2. Ön araştırmanın önerileri: aldım / reddettim
 
-| Gemini önerisi | Karar | Neden |
+| Ön araştırma önerisi | Karar | Neden |
 |---|---|---|
 | Gümrük riski, Çin'den bireysel PCBA'dan kaçın | **Alındı, yumuşatıldı** | Kural değişikliği doğru. Ama "kesin 15–20 bin TL" abartı: hızlı kargo detaylı beyanla kişisel eşyayı çekebiliyor. Asıl risk, 5 adet aynı kartın "ticari mahiyet" sayılması. Çözüm: önce aracı firmadan yazılı teklif al. |
 | Kanal sayısını 3'ten 1'e indir | **Alındı, değiştirildi** | Tek kanal yeterli. Ama ikinci kanal footprint'ini **ayrık SSPC** olarak koy, dizmesi opsiyonel. Kopyalamak değer katmaz, karşılaştırma katar. |
@@ -122,11 +122,11 @@ Hedef sayılar benim önerim. **Kesinleştirmek senin işin**, özellikle lab ci
 
 ## 5. Kritik hesaplar
 
-### 5.1 TVS neden 33 V olamaz (Gemini'nin hatası)
+### 5.1 TVS neden 33 V olamaz (ön araştırmadaki hata)
 
 **Sonuç:** 704F'in normal +50 V geçici rejiminde VWM = 33 V'luk bir TVS, kaynak empedansı ne olursa olsun yüzlerce wattı milisaniyeler boyunca yutmak zorunda kalır. SMB sınıfı bir TVS µs'lik darbe için derecelendirilir. **VWM ≥ 50 V sınıfı TVS seç**, sivri darbeleri o kırpsın. 50 V geçici rejimi ise **TVS değil, 60 V+ dayanımlı silikon** karşılasın (TPS2663 67 V, TPS54560 65 V).
 
-Tepe akım (Gemini'nin formülü doğru, uygulaması yanlış):
+Tepe akım (Ön araştırmadaki formül doğru, uygulaması yanlış):
 
 $$
 I_{pk} = \frac{V_{oc} - V_{BR(min)}}{R_{source} + R_{circuit}}
@@ -262,7 +262,7 @@ Bütçe üst sınırını sen koy. Ben bilmiyorum.
 
 - **Mülakatta kazandıran şey kartın çalışması değil, ölçümleri yorumlaman.** Errata'yı gizleme. "v1'de X oldu, kök neden Y, v2'de Z" Baykar'ın sorduğu formatın ta kendisi.
 - **AI kullanımı:** Datasheet tablosu okumak, RVM şablonu, firmware iskeleti, rapor taslağı için kullan. Güç katı yerleşimi, TVS/SOA kararı ve ölçüm yorumu senin. Mülakatta sorulan da tam olarak bunlar.
-- **Fırsat (Mart–Mayıs):** Gemini'nin Alternatif C'si, yani 28 V yarım köprü + gate driver + **çift darbe testi**, Elektrik Motor ve Sürücü takımı için çok güçlü ve küçük (2 katman, ~20 parça). PDU bittikten sonra ikinci, 3–4 haftalık bir proje olarak değerlendir. Güç elektroniği + gömülü yönüne de birebir uyuyor.
+- **Fırsat (Mart–Mayıs):** Ön araştırmadaki Alternatif C, yani 28 V yarım köprü + gate driver + **çift darbe testi**, Elektrik Motor ve Sürücü takımı için çok güçlü ve küçük (2 katman, ~20 parça). PDU bittikten sonra ikinci, 3–4 haftalık bir proje olarak değerlendir. Güç elektroniği + gömülü yönüne de birebir uyuyor.
 - **Gömülü yazılım:** Bu projede bilerek minimumda tuttum. Ama güç elektroniği + gömülü kesişimi senin için stratejik. v2'de yazılımsal kanal sıralama, arıza kaydı ve CAN telemetri iyi bir sonraki adım olur.
 
 ---
