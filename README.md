@@ -1,51 +1,61 @@
-# PDU — 28 V Akıllı Güç Dağıtım Modülü (v1)
+# PDU v1: 28 V Smart Power Distribution Unit
 
-28 V DC aviyonik bara (MIL-STD-704F) için akıllı güç dağıtım kartı. Tek kart üzerinde:
+A power distribution board for a 28 V DC avionics bus (MIL-STD-704F). Two eFuses protect the input and one switched 28 V channel in hardware, a buck converter supplies 5 V / 3 A, and an STM32 adds solid-state power controller (SSPC) behaviour: I²t overload protection, retry and lockout, bus-voltage classification and UART telemetry.
 
 ```
-28 V ─▶ J1 ─▶ D1 TVS (SMCJ45CA, çift yönlü)
-          ─▶ U1 eFuse TPS26631 (ters polarite, UVLO 11,05 V, OVP 55,5 V, ILIM 5 A, IMON)
-          ─┬▶ L1 + sönümlü LC filtre ─▶ U2 TPS54560B buck 400 kHz ─▶ +5 V / 3 A (J4)
-           └▶ U3 eFuse TPS26631 (UVLO 11,07 V, ILIM 3 A, IMON, FLT) ─▶ +28 V CH1 (J2)
-J3 ─▶ NUCLEO-F401RE: EN/FLT/IMON/VBUS ─▶ I²t SSPC firmware + bara izleme + UART telemetri
+28 V ─▶ J1 ─▶ D1 TVS (SMCJ45CA, bidirectional)
+          ─▶ U1 eFuse TPS26631 (reverse polarity, UVLO 11.05 V, OVP 55.5 V, ILIM 5 A, IMON)
+          ─┬▶ L1 + damped LC filter ─▶ U2 TPS54560B buck, 400 kHz ─▶ +5 V / 3 A (J4)
+           └▶ U3 eFuse TPS26631 (UVLO 11.07 V, ILIM 3 A, IMON, FLT) ─▶ +28 V CH1 (J2)
+J3 ─▶ NUCLEO-F401RE: EN / FLT / IMON / VBUS ─▶ I²t SSPC firmware, bus monitor, UART telemetry
 ```
 
-- Kart **mikrodenetleyiciden bağımsız güvenlidir**: kısa devre, aşırı gerilim, ters polarite ve inrush donanımda çözülür.
-- Firmware üstüne SSPC davranışı ekler: I²t aşırı yük koruması, retry/backoff/lockout, bara gerilimi sınıflandırma (704 NORMAL/LOW/HIGH, min/maks), telemetri.
+- **Safe without the microcontroller.** Short circuit, overvoltage, reverse polarity and inrush are handled by the eFuses.
+- **Firmware on top.** I²t overload trip with thermal memory, retry with exponential back-off and lockout, 704 NORMAL / LOW / HIGH bus classification with min/max capture, CSV telemetry.
 
-## Depo yapısı
+## Status
 
-| Klasör | İçerik |
+| Stage | State |
 |---|---|
-| `hardware/pduv1/` | KiCad 10 projesi: hiyerarşik şema (01_giris … 05_telemetri), 4 katman PCB, `scripts/` (yerleşim, güç bakırı, kurallar), `fab/` (üretim çıktıları) |
-| `firmware/` | `core/` donanımdan bağımsız C99 çekirdek + birim testleri, `stm32/` NUCLEO-F401RE HAL projesi (Makefile), CI |
-| `tools/` | `pdu_logger.py`: telemetriyi CSV'ye kaydeder |
-| `docs/` | [Tasarım hesapları](docs/hesaplar.md), [Bring-up + test planı](docs/test_plani.md), [Üretim notları](docs/uretim.md), [MVP proje tanımı](docs/PDU_v1_MVP_Proje_Tanimi.md) |
+| Schematic | Done: 5 hierarchical sheets, ERC clean, MPN and LCSC code on every part |
+| PCB | Placement, power copper and GND pours done; **signal routing in progress** |
+| Firmware | Done: 74 unit tests (ASan, UBSan), ARM build in CI, 35 KB flash |
+| Fabrication, bring-up, test campaign | Not started; test plan written (T1–T16) |
 
-## Temel sayılar (tasarım değerleri, ölçümle doğrulanacak)
+Nothing on this board has been measured yet. All values below are design values.
 
-| Parametre | Değer | Kaynak |
+## Key numbers
+
+| Parameter | Value | Source |
 |---|---|---|
-| Giriş aralığı | 11,05–55,5 V çalışma (UVLO/OVP; 704 marş rejimi 12 V dahil), −60 V ters dayanım | TPS2663 datasheet §9.2.2.2, `docs/hesaplar.md` §1 |
-| Bara ölçümü | 200k/10k bölücü → ADC, tam ölçek 69,3 V, `CAL` ile kalibrasyon | §5 |
-| 5 V çıkış | 5,00 V, 3 A, 400 kHz, ΔI_L ≈ 0,57 A @ 28 V | §3 |
-| CH1 | 28 V, ILIM 2,98 A, SSPC I_r 2 A, trip 1,0 s @ 3 A | §4, `firmware/README.md` |
-| Giriş filtresi | f₀ ≈ 24 kHz, 400 kHz'de ≈ 49 dB, Middlebrook sönümü | §2 |
-| PCB | 4 katman, 80×60 mm, 1,6 mm, In1 kesintisiz GND | §7 |
-| Firmware | 74 birim testi (ASan/UBSan), 35 KB flash | CI |
+| Input range | 11.05–55.5 V operating (UVLO / OVP, includes the 704 12 V start regime), −60 V reverse | TPS2663 datasheet §9.2.2.2, `docs/hesaplar.md` §1 |
+| Bus measurement | 200 k / 10 k divider to ADC, 69.3 V full scale, `CAL` command for calibration | §5 |
+| 5 V output | 5.00 V, 3 A, 400 kHz, ΔI_L ≈ 0.57 A at 28 V | §3 |
+| CH1 | 28 V, ILIM 2.98 A, SSPC rating 2 A, trip in 1.0 s at 3 A | §4, `firmware/README.md` |
+| Input filter | f₀ ≈ 24 kHz, ≈ 49 dB at 400 kHz, Middlebrook damping | §2 |
+| PCB | 4 layers, 80 × 60 mm, 1.6 mm, unbroken GND on In1 | §7 |
 
-## Durum
+## Repository layout
 
-- [x] Şema: 5 sayfa, ERC 0 hata, tüm parçalarda MPN + LCSC kodu
-- [x] PCB yerleşimi (courtyard çakışması 0), güç bakırı, GND fan-out
-- [ ] Sinyal rotası + DRC 0 + üretim dosyaları (`hardware/pduv1/fab/`)
-- [x] Firmware: I²t SSPC, durum makinesi, telemetri; birim testleri + ARM derlemesi CI'da
-- [ ] Sipariş, montaj, bring-up, test kampanyası (`docs/test_plani.md`)
+| Path | Contents |
+|---|---|
+| `hardware/pduv1/` | KiCad 10 project: hierarchical schematic (`01_giris` … `05_telemetri`), 4-layer PCB, placement and copper scripts, fabrication outputs in `fab/` |
+| `firmware/` | Hardware-independent C99 core with unit tests (`core/`, `test/`) and the NUCLEO-F401RE HAL project (`stm32/`) |
+| `tools/` | `pdu_logger.py`: records telemetry to CSV |
+| `docs/` | Design calculations, bring-up and test plan, fabrication notes, MVP definition (in Turkish) |
 
-## Bilinen sınırlar (v2 adayları)
+## Build
 
-- **Asenkron buck:** 3 A'de D2'de ≈ 1,7 W kayıp. v2'de senkron buck.
-- **Hold-up yok:** 50 ms güç kesintisinde 5 V düşer (T5'te ölçülecek).
-- **Bara sınıfı yalnızca raporlanır:** Firmware LOW/HIGH'ta kanal kapatmaz; koruma U1/U3 UVLO/OVP'de.
-- **CH1 OVP dahili 34,3 V:** 704 +50 V geçici rejiminde CH1 bilerek kesilir (yük koruması); U1 ve 5 V tarafı çalışmaya devam eder.
-- **TVS sınırı:** SMCJ45CA'nın tam Ipp'deki VC'si (72,7 V), U1'in 67 V mutlak maksimumunu aşar. DO-160 spike seviyesi için yetersiz.
+```bash
+make -C firmware/test          # unit tests on the PC
+firmware/stm32/fetch_deps.sh   # ST HAL v1.8.6 + CMSIS, pinned
+make -C firmware/stm32         # build/pdu_fw.{elf,bin,hex}
+```
+
+## Known limitations (v2 candidates)
+
+- **Asynchronous buck:** about 1.7 W loss in D2 at 3 A. A synchronous buck is planned for v2.
+- **No hold-up:** 5 V drops during a 50 ms power interruption (to be measured in T5).
+- **Bus class is reported only:** firmware does not switch channels off on LOW / HIGH; protection is the U1 / U3 UVLO and OVP.
+- **CH1 internal OVP is 34.3 V:** CH1 is deliberately cut during the 704 +50 V transient to protect the load; U1 and the 5 V rail keep running.
+- **TVS margin:** the SMCJ45CA clamps at 72.7 V at full Ipp, above U1's 67 V absolute maximum. Not sufficient for DO-160 spike levels.
