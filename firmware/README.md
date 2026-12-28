@@ -1,68 +1,61 @@
 # PDU v1 firmware (NUCLEO-F401RE)
 
-Kart Nucleo'suz da güvenle çalışır: eFuse'ların donanım akım sınırı, OVP/UVLO ve ters polarite koruması
-mikrodenetleyiciden bağımsızdır. Firmware bunun üstüne **SSPC davranışı** ekler: akım ölçümü, I²t
-aşırı yük koruması, yeniden deneme/kilitlenme mantığı ve UART telemetri.
+The board is safe without the Nucleo: the eFuses' hardware current limit, OVP / UVLO and reverse-polarity protection do not depend on the microcontroller. The firmware adds **SSPC behaviour** on top: current measurement, I²t overload protection, retry and lockout logic, and UART telemetry.
 
-## Koruma katmanları
+## Protection layers
 
-| Katman | Nerede | Tepki | Ne yakalar |
+| Layer | Where | Response | Catches |
 |---|---|---|---|
-| 1. Akım sınırı + hata zamanlayıcı | TPS26631 (U1, U3), donanım | µs mertebesi sınırlama, ~25 ms sonra latch | Kısa devre, sert aşırı akım |
-| 2. I²t (termal hafızalı) | `core/pdu_core.c` | Akıma bağlı, örn. CH1 3 A → 1,0 s; 2,5 A → 2,2 s | Donanım sınırının altındaki sürekli aşırı yük |
-| 3. Retry / backoff / lockout | `core/pdu_core.c` | 1 s → 2 s → 4 s, 4. tripte LOCKOUT | Tekrarlayan arıza, kablo/yük hasarı |
+| 1. Current limit + fault timer | TPS26631 (U1, U3), hardware | Limits within µs, latches after ~25 ms | Short circuit, hard overcurrent |
+| 2. I²t with thermal memory | `core/pdu_core.c` | Current dependent, e.g. CH1 3 A → 1.0 s, 2.5 A → 2.2 s | Sustained overload below the hardware limit |
+| 3. Retry / back-off / lockout | `core/pdu_core.c` | 1 s → 2 s → 4 s, LOCKOUT on the 4th trip | Repeated faults, damaged cable or load |
 
-I²t modeli: `acc += (I² − I_r²)·dt`, `acc ≥ K` olunca trip. `I < I_r` iken `acc` azalır (soğuma).
-Trip süresi `t = K / (I² − I_r²)`. Varsayılanlar:
+I²t model: `acc += (I² − I_r²)·dt`, trip when `acc ≥ K`. While `I < I_r`, `acc` decreases (cooling). Trip time is `t = K / (I² − I_r²)`. Defaults:
 
-| Kanal | IMON kazancı | I_r | K | Donanım ILIM |
+| Channel | IMON gain | I_r | K | Hardware ILIM |
 |---|---|---|---|---|
-| IN (U1) | 0,3822 V/A (R4 = 13,7 kΩ) | 4,0 A | 9 A²s | ≈ 5,0 A |
-| CH1 (U3) | 0,8398 V/A (R11 = 30,1 kΩ) | 2,0 A | 5 A²s | ≈ 3,0 A |
+| IN (U1) | 0.3822 V/A (R4 = 13.7 kΩ) | 4.0 A | 9 A²s | ≈ 5.0 A |
+| CH1 (U3) | 0.8398 V/A (R11 = 30.1 kΩ) | 2.0 A | 5 A²s | ≈ 3.0 A |
 
-## Durum makinesi
+## State machine
 
 ```
-        ON komutu                FLT (blank sonrası) / I²t ≥ K
+        ON command               FLT (after blanking) / I²t ≥ K
  OFF ───────────────▶ ON ───────────────────────────────▶ TRIP_HW / TRIP_I2T
-  ▲                   ▲  ◀──── gecikme 1·2ⁿ s dolunca ─────────┘   │
-  │ OFF / RST         │                                            │ retry hakkı bitti
+  ▲                   ▲  ◀──── after 1·2ⁿ s delay ─────────────┘   │
+  │ OFF / RST         │                                            │ retries exhausted
   └──────────── RST ◀─┴──────────────────────────────── LOCKOUT ◀──┘
 ```
 
-- Açılışta: giriş (IN) açık, CH1 kapalı.
-- ON'da 10 s sorunsuz çalışma retry sayacını sıfırlar.
-- TRIP'ten ON'a geçişte SHDN düşük→yüksek olur, bu da eFuse latch'ini temizler.
-- FLT, açılıştan sonra 50 ms boyunca yok sayılır (inrush/dV/dt rampası).
+- At power-up: input (IN) on, CH1 off.
+- 10 s of fault-free operation in ON resets the retry counter.
+- Going from TRIP to ON toggles SHDN low → high, which clears the eFuse latch.
+- FLT is ignored for 50 ms after switch-on (inrush and dV/dt ramp).
 
-## UART protokolü (115200 8N1, ST-LINK sanal COM portu)
+## UART protocol (115200 8N1, ST-LINK virtual COM port)
 
-| Komut | Açıklama |
+| Command | Description |
 |---|---|
-| `ON CH1` / `OFF CH1` / `RST CH1` | Kanal kontrolü (`IN` de geçerli). LOCKOUT'tan çıkış yalnızca `RST` ile. |
-| `STAT` | Kanal başına durum satırı (`S,...`) |
-| `TLM 100` | Telemetri periyodu, ms (0 = kapalı, 10–60000) |
-| `SET CH1 IR 1.5` | Parametre: `IR` (A), `K` (A²s, 0 = I²t kapalı), `RETRY`, `BASE` (ms) |
-| `BUS` / `BUS RST` | Bara gerilimi: sınıf, anlık/min/maks, LOW/HIGH olay sayaçları (`RST` sıfırlar) |
-| `CAL 28.3` | Multimetreyle ölçülen bara gerilimini ver; bölücü oranı buna göre düzeltilir (±%10 sınırı) |
-| `HELP` | Yardım |
+| `ON CH1` / `OFF CH1` / `RST CH1` | Channel control (`IN` also valid). Only `RST` leaves LOCKOUT. |
+| `STAT` | One status line per channel (`S,...`) |
+| `TLM 100` | Telemetry period in ms (0 = off, 10–60000) |
+| `SET CH1 IR 1.5` | Parameter: `IR` (A), `K` (A²s, 0 disables I²t), `RETRY`, `BASE` (ms) |
+| `BUS` / `BUS RST` | Bus voltage: class, present / min / max, LOW / HIGH event counters (`RST` clears) |
+| `CAL 28.3` | Enter the bus voltage measured with a multimeter; the divider ratio is corrected (±10 % limit) |
+| `HELP` | Help |
 
-Telemetri satırı:
+Telemetry line:
 ```
 T,t_ms,in_mA,ch1_mA,in_st,ch1_st,in_i2t_pct,ch1_i2t_pct,in_flt,ch1_flt,in_trips,ch1_trips,vbus_mV,bus
 T,12500,1502,1249,ON,ON,0,0,0,0,0,0,28012,NORMAL
 ```
-`bus` sınıfları MIL-STD-704F 28 V normal kararlı durum sınırlarından gelir: `LOW` < 22 V,
-`HIGH` > 29 V, 0,3 V histerezis. Sınıf yalnızca raporlanır; koruma donanımdadır
-(U1 UVLO 11,05 V / OVP 55,5 V, U3 UVLO 11,07 V / OVP 34,3 V). Min/maks değerleri 2 ms
-filtreden sonra tutulur; 704 çukur/kesinti testinde kartın kendi kaydı olarak kullanılır.
-Kayıt için `tools/pdu_logger.py` kullanılır.
+The `bus` classes follow the MIL-STD-704F 28 V normal steady-state limits: `LOW` < 22 V, `HIGH` > 29 V, 0.3 V hysteresis. The class is reported only; protection is in hardware (U1 UVLO 11.05 V / OVP 55.5 V, U3 UVLO 11.07 V / OVP 34.3 V). Min / max values are captured after a 2 ms filter and serve as the board's own record during 704 dip and interruption tests. Use `tools/pdu_logger.py` to record.
 
-## Kablolama (J3 → NUCLEO-F401RE)
+## Wiring (J3 → NUCLEO-F401RE)
 
-Pin eşlemesi UM1724 Tablo 16'dan alındı.
+Pin mapping from UM1724 Table 16.
 
-| J3 | Sinyal | Nucleo | STM32 |
+| J3 | Signal | Nucleo | STM32 |
 |---|---|---|---|
 | 1 | +3V3 | CN6-4 | — |
 | 2 | MCU_IN_EN | D2 | PA10 |
@@ -71,25 +64,22 @@ Pin eşlemesi UM1724 Tablo 16'dan alındı.
 | 5 | MCU_CH1_EN | D4 | PB5 |
 | 6 | CH1_FLT | D5 | PB4 |
 | 7 | MCU_CH1_IMON | A1 | PA1 / ADC1_IN1 |
-| 8 | MCU_VBUS | A2 | PA4 / ADC1_IN4 (bara ÷ 21, tam ölçek 69,3 V) |
+| 8 | MCU_VBUS | A2 | PA4 / ADC1_IN4 (bus ÷ 21, 69.3 V full scale) |
 | 9 | GND | CN6-6 | — |
 | 10 | GND | CN6-7 | — |
 
-## Derleme
+## Build
 
 ```bash
-make -C firmware/test                        # PC'de birim testleri (ASan+UBSan)
-firmware/stm32/fetch_deps.sh                 # ST HAL v1.8.6 + CMSIS (sabit sürüm)
+make -C firmware/test                        # unit tests on the PC (ASan + UBSan)
+firmware/stm32/fetch_deps.sh                 # ST HAL v1.8.6 + CMSIS (pinned)
 make -C firmware/stm32                       # build/pdu_fw.{elf,bin,hex}
-make -C firmware/stm32 flash                 # st-flash ile yükle
+make -C firmware/stm32 flash                 # flash with st-flash
 ```
-CubeIDE kullanmak istersen `core/` ve `stm32/src/pdu_board.c` dosyalarını CubeMX projesine ekleyip
-`main()` içindeki döngüyü kopyalaman yeterli.
+To use CubeIDE instead, add `core/` and `stm32/src/pdu_board.c` to a CubeMX project and copy the loop from `main()`.
 
-## Doğrulama durumu
+## Verification status
 
-- [x] 74 birim testi geçiyor: ölçekleme, I²t trip süresi (±%2), termal hafıza, retry/backoff/lockout,
-      FLT blanking, komut ayrıştırıcı, tick taşması, bara sınıfları + histerezis, `BUS`/`CAL`, telemetri alanları.
-- [x] `arm-none-eabi-gcc 13.2` ile derleniyor: 35 KB flash, 3,7 KB RAM.
-- [ ] Gerçek kartta doğrulanmadı. IMON kazancı ±%6 toleranslı; bring-up'ta kalibre edilecek
-      (bkz. `docs/test_plani.md` T9). VBUS ölçümü T14'te `CAL` ile kalibre edilecek.
+- [x] 74 unit tests pass: scaling, I²t trip time (±2 %), thermal memory, retry / back-off / lockout, FLT blanking, command parser, tick overflow, bus classes and hysteresis, `BUS` / `CAL`, telemetry fields.
+- [x] Builds with `arm-none-eabi-gcc 13.2`: 35 KB flash, 3.7 KB RAM.
+- [ ] Not verified on real hardware. IMON gain has ±6 % tolerance and will be calibrated at bring-up (see `docs/test_plani.md` T9). VBUS will be calibrated with `CAL` in T14.
